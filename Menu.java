@@ -138,13 +138,6 @@ public class Menu implements ActionListener {
             writeText(g2d, 220, 524, "", pacManSmall, white);
             writeText(g2d, 220, 540, "", pacManSmall, white);
             writeText(g2d, 220, 556, "", pacManSmall, white);
-            
-            /*Round Win (Surviving): +3 points
-Winning by Eating Your Opponent: +1 bonus point (4 points total for a direct chomp win)
-Ghost Chomp: +1 point per ghost eaten while powered up
-Fruit Grab: +1 point (rewards controlling the center maze)
-First to 25 points wins
- */
             writeText(g2d, 220, 580, "Press esc to exit", pacManFont, yellow);
         }
         else if (menu.equals("settings")){
@@ -174,6 +167,7 @@ First to 25 points wins
             writeText(g2d, 220, 524, "", pacManSmall, white);
             writeText(g2d, 220, 540, "", pacManSmall, white);
             writeText(g2d, 220, 556, "", pacManSmall, white);
+            writeText(g2d, 220, 580, "Press esc to exit", pacManFont, yellow);
         }
         else{
             System.out.println("ERROR OCCURRED.");
