@@ -1,31 +1,50 @@
-public class PacMan{
-    //instance variables
-    /*private Ghost[] ghosts;
-    private Pellet[] pellets;
-    private Environment[] environment;
-    private PowerUp[] powerUps;
-    */
-    private Menu menu;
-    private Player player1, player2;
-    private int round;
-    private boolean gameRunning;
+//graphics
+import javax.swing.*;
+import java.awt.*;
 
-    //constructor
-    public PacMan(Screen screen){
-        menu = new Menu(screen);
-    }
+public class PacMan {
+	// instance variables
+	/*
+	 * private Ghost[] ghosts;
+	 * private Pellet[] pellets;
+	 * private Environment[] environment;
+	 * private PowerUp[] powerUps;
+	 */
+	private Menu menu;
+	private Player player1, player2;
+	private int round;
+	private boolean gameRunning;
 
-    public void animate(){}
-    public void drawScore(boolean gameRunning){}
-    /*
-    public void checkCollisionGhost(Ghost[] ghosts){}
-    public void checkCollisionPellet(Pellet[] pellets){}
-    public void checkCollisionPowerUp(PowerUp[] powerUps){}
-    public void checkCollisionPlayer(Player player){}
-    */
-    public void drawPellets(){}
-    public void updateScore(){}
-    public void startGame(){}
-    //public boolean allowMovement(Player player, String direction){}
+	// constructor
+	public PacMan(Screen screen) {
+		menu = new Menu(screen, this::startGame);
+	}
+
+	public void animate() {
+	}
+
+	public void drawScore(boolean gameRunning) {
+	}
+	/*
+	 * public void checkCollisionGhost(Ghost[] ghosts){}
+	 * public void checkCollisionPellet(Pellet[] pellets){}
+	 * public void checkCollisionPowerUp(PowerUp[] powerUps){}
+	 * public void checkCollisionPlayer(Player player){}
+	 */
+
+	public void drawPellets() {
+	}
+
+	public void updateScore() {
+	}
+
+	public void startGame() {
+		System.out.println("started");
+	}
+
+	public void drawMenu(Graphics g){
+		menu.drawMenu(g);
+	}
+	// public boolean allowMovement(Player player, String direction){}
 
 }

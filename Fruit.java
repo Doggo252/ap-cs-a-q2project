@@ -38,7 +38,7 @@ public class Fruit{
 			// Add move methods here
 			
 			//repaint the graphics drawn
-			repaint();
+			//repaint();
 		}
 
 	}

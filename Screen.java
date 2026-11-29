@@ -1,3 +1,4 @@
+
 //graphics
 import javax.swing.JPanel;
 import java.awt.Dimension;
@@ -34,18 +35,18 @@ public class Screen extends JPanel implements KeyListener {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        menu.drawMenu(g);
+        pacMan.drawMenu(g);
 
     }
 
     // do things when keys are pressed
     @Override
     public void keyPressed(KeyEvent e) {
-        
+
     }
 
     public void animate() {
-        
+
     }
 
     // required keyListener interface methods

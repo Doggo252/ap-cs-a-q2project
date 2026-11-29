@@ -1,3 +1,6 @@
+import javax.swing.*;
+import java.awt.*;
+
 public class Ghost{
     //instance variables
     private int x, y, width, height;
@@ -12,7 +15,7 @@ public class Ghost{
     }
     //pathfind
     public String pathfind(int[] playerPosition, String direction){
-
+        return "";
     }
     //move according to pathfinding
     public void move(String direction){
@@ -31,7 +34,7 @@ public class Ghost{
 			// Add move methods here
 			
 			//repaint the graphics drawn
-			repaint();
+			//repaint();
 		}
         
 	}
