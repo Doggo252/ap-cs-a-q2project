@@ -39,12 +39,17 @@ public class PacMan {
 	}
 
 	public void startGame() {
-		System.out.println("started");
+		System.out.println("Game Logic Started!");
 	}
 
-	public void drawMenu(Graphics g){
-		menu.drawMenu(g);
+	public void drawMenu(Graphics g, Graphics2D g2d){
+		menu.drawMenu(g, g2d);
 	}
+
+	public void closeMenus(){
+		menu.closeMenus();
+	}
+
 	// public boolean allowMovement(Player player, String direction){}
 
 }

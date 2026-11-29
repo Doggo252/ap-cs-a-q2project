@@ -1,9 +1,8 @@
-
 //graphics
 import javax.swing.JPanel;
 import java.awt.Dimension;
 import java.awt.Graphics;
-
+import java.awt.Graphics2D;
 //key listening
 import java.awt.event.KeyListener;
 import java.awt.event.KeyEvent;
@@ -35,18 +34,21 @@ public class Screen extends JPanel implements KeyListener {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        pacMan.drawMenu(g);
+        Graphics2D g2d = (Graphics2D) g;
+        pacMan.drawMenu(g, g2d);
 
     }
 
     // do things when keys are pressed
     @Override
     public void keyPressed(KeyEvent e) {
-
+        if (e.getKeyCode() == 27){
+            pacMan.closeMenus();
+        }
     }
 
     public void animate() {
-
+        
     }
 
     // required keyListener interface methods
