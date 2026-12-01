@@ -4,10 +4,10 @@ import java.awt.*;
 
 public class PacMan {
 	// instance variables
+	private Environment[] environment;
 	/*
 	 * private Ghost[] ghosts;
 	 * private Pellet[] pellets;
-	 * private Environment[] environment;
 	 * private PowerUp[] powerUps;
 	 */
 	private Menu menu;
@@ -50,6 +50,79 @@ public class PacMan {
 		menu.closeMenus();
 	}
 
+	public void drawEnvironment(){
+		Environment[] environment = new Environment[256];
+		if (round == 1){
+			//row 1
+			environment[0] = new Environment(1, 1, true);
+			environment[1] = new Environment(2, 1, true);
+			environment[2] = new Environment(3, 1, true);
+			environment[3] = new Environment(4, 1, true);
+			environment[4] = new Environment(5, 1, true);
+			environment[5] = new Environment(6, 1, false);
+			environment[6] = new Environment(7, 1, true);
+			environment[7] = new Environment(8, 1, true);
+			environment[8] = new Environment(9, 1, true);
+			environment[9] = new Environment(10, 1, true);
+			environment[10] = new Environment(11, 1, false);
+			environment[11] = new Environment(12, 1, true);
+			environment[12] = new Environment(13, 1, true);
+			environment[13] = new Environment(14, 1, true);
+			environment[14] = new Environment(15, 1, true);
+			environment[15] = new Environment(16, 1, true);
+			//row 2
+			environment[16] = new Environment(1, 2, true);
+			environment[17] = new Environment(2, 2, true);
+			environment[18] = new Environment(3, 2, true);
+			environment[19] = new Environment(4, 2, true);
+			environment[20] = new Environment(5, 2, true);
+			environment[21] = new Environment(6, 2, false);
+			environment[22] = new Environment(7, 2, true);
+			environment[23] = new Environment(8, 2, true);
+			environment[24] = new Environment(9, 2, true);
+			environment[25] = new Environment(10, 2, true);
+			environment[26] = new Environment(11, 2, false);
+			environment[27] = new Environment(12, 2, true);
+			environment[28] = new Environment(13, 2, true);
+			environment[29] = new Environment(14, 2, true);
+			environment[30] = new Environment(15, 2, true);
+			environment[31] = new Environment(16, 2, true);
+			//row 3
+			environment[32] = new Environment(1, 3, true);
+			environment[33] = new Environment(2, 3, true);
+			environment[34] = new Environment(3, 3, true);
+			environment[35] = new Environment(4, 3, true);
+			environment[36] = new Environment(5, 3, true);
+			environment[37] = new Environment(6, 3, false);
+			environment[38] = new Environment(7, 3, true);
+			environment[39] = new Environment(8, 3, true);
+			environment[40] = new Environment(9, 3, true);
+			environment[41] = new Environment(10, 3, true);
+			environment[42] = new Environment(11, 3, false);
+			environment[43] = new Environment(12, 3, true);
+			environment[44] = new Environment(13, 3, true);
+			environment[45] = new Environment(14, 3, true);
+			environment[46] = new Environment(15, 3, true);
+			environment[47] = new Environment(16, 3, true);
+			//row 4
+			environment[48] = new Environment(1, 4, true);
+			environment[49] = new Environment(2, 4, true);
+			environment[50] = new Environment(3, 4, true);
+			environment[51] = new Environment(4, 4, true);
+			environment[52] = new Environment(5, 4, true);
+			environment[53] = new Environment(6, 4, false);
+			environment[54] = new Environment(7, 4, false);
+			environment[55] = new Environment(8, 4, false);
+			environment[56] = new Environment(9, 4, false);
+			environment[57] = new Environment(10, 4, false);
+			environment[58] = new Environment(11, 4, false);
+			environment[59] = new Environment(12, 4, true);
+			environment[60] = new Environment(13, 4, true);
+			environment[61] = new Environment(14, 4, true);
+			environment[62] = new Environment(15, 4, true);
+			environment[63] = new Environment(16, 4, true);
+		}
+	}
 	// public boolean allowMovement(Player player, String direction){}
 
 }
