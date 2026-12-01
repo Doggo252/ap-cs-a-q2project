@@ -23,6 +23,7 @@ public class PacMan {
 		player2 = new Player(500, 500);
 		gameRunning = false;
 		round = 1;
+		environment = new Environment[256];
 		createEnvironment();
 	}
 
@@ -61,12 +62,10 @@ public class PacMan {
 	public void drawGame(Graphics g, Graphics2D g2d) {
 		if (gameRunning) {
 			drawGameBackground(g, g2d);
-			drawPlayers(g, g2d);
-			/*
 			for (Environment each : environment) {
 				each.drawEnvironment(g);
 			}
-			*/
+			drawPlayers(g, g2d);
 		} else {
 			menu.drawMenu(g, g2d);
 		}
@@ -94,7 +93,6 @@ public class PacMan {
 	}
 
 	public void createEnvironment() {
-		Environment[] environment = new Environment[256];
 		if (round == 1) {
 			//row 1
 			environment[0] = new Environment(1, 1, true);
