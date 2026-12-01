@@ -37,10 +37,18 @@ public class Player{
             fillAngle += (2 * amount);
         }
     }
-    public void moveUp(){}
-    public void moveDown(){}
-    public void moveLeft(){}
-    public void moveRight(){}
+    public void moveUp(){
+        y -= moveSpeed;
+    }
+    public void moveDown(){
+        y += moveSpeed;
+    }
+    public void moveLeft(){
+        x -= moveSpeed;
+    }
+    public void moveRight(){
+        x += moveSpeed;
+    }
     //public int[] getPos(){}
     //public int getScore(){}
 

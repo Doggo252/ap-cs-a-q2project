@@ -198,7 +198,6 @@ public class Menu implements ActionListener {
 
     public void closeMenus(){
         menu = "default";
-        screen.repaint();
     }
 
 

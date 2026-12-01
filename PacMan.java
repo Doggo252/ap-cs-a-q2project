@@ -60,9 +60,11 @@ public class PacMan {
 		if (gameRunning) {
 			drawGameBackground(g, g2d);
 			drawPlayers(g, g2d);
+			/*
 			for (Environment each : environment) {
 				each.drawEnvironment(g);
 			}
+			*/
 		} else {
 			menu.drawMenu(g, g2d);
 		}
@@ -232,4 +234,34 @@ public class PacMan {
 	}
 	// public boolean allowMovement(Player player, String direction){}
 
+	public void movePlayer(String direction, int player){
+		if (player == 1){
+			if (direction.equals("up")){
+				player1.moveUp();
+			}
+			if (direction.equals("down")){
+				player1.moveDown();
+			}
+			if (direction.equals("left")){
+				player1.moveLeft();
+			}
+			if (direction.equals("right")){
+				player1.moveRight();
+			}
+		}
+		else if (player == 2){
+			if (direction.equals("up")){
+				player2.moveUp();
+			}
+			if (direction.equals("down")){
+				player2.moveDown();
+			}
+			if (direction.equals("left")){
+				player2.moveLeft();
+			}
+			if (direction.equals("right")){
+				player2.moveRight();
+			}
+		}
+	}
 }

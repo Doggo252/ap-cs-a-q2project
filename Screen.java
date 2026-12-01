@@ -41,9 +41,35 @@ public class Screen extends JPanel implements KeyListener {
     // do things when keys are pressed
     @Override
     public void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == 27){
+        if (e.getKeyCode() == 27){ //escape
             pacMan.closeMenus();
         }
+        if (e.getKeyCode() == 87){ //w (up, player 1)
+            pacMan.movePlayer("up", 1);
+        }
+        if (e.getKeyCode() == 65){ //a (left, player 1)
+            pacMan.movePlayer("left", 1);
+        }
+        if (e.getKeyCode() == 83){ //s (down, player 1)
+            pacMan.movePlayer("down", 1);
+        }
+        if (e.getKeyCode() == 68){ //d (right, player 1)
+            pacMan.movePlayer("right", 1);
+        }
+        if (e.getKeyCode() == 38){ //up arrow (up, player 2)
+            pacMan.movePlayer("up", 2);
+        }
+        if (e.getKeyCode() == 37){ //left arrow (left, player 2)
+            pacMan.movePlayer("left", 2);
+        }
+        if (e.getKeyCode() == 40){ //down arrow (down, player 2)
+            pacMan.movePlayer("down", 2);
+        }
+        if (e.getKeyCode() == 39){ //right arrow (right, player 2)
+            pacMan.movePlayer("right", 2);
+        }
+
+        repaint();
     }
 
     public void animate() {
