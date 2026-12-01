@@ -37,7 +37,7 @@ public class Environment{
 	}
 
     //draw environment tile
-    private void drawEnvironment(Graphics g){
+    public void drawEnvironment(Graphics g){
         if (filled){
 			g.setColor(wall);
 		}

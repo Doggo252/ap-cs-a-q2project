@@ -22,6 +22,8 @@ public class PacMan {
 		player1 = new Player(100, 100);
 		player2 = new Player(500, 500);
 		gameRunning = false;
+		round = 1;
+		createEnvironment();
 	}
 
 	public void animate() {
@@ -54,21 +56,29 @@ public class PacMan {
 		player2.drawPlayer(g, g2d);
 	}
 
-	public void drawMenu(Graphics g, Graphics2D g2d) {
-		menu.drawMenu(g, g2d);
+	public void drawGame(Graphics g, Graphics2D g2d) {
+		if (gameRunning) {
+			drawGameBackground(g, g2d);
+			drawPlayers(g, g2d);
+			for (Environment each : environment) {
+				each.drawEnvironment(g);
+			}
+		} else {
+			menu.drawMenu(g, g2d);
+		}
 	}
 
-	public void drawGameBackground(Graphics g, Graphics2D g2d){
-		//background
+	public void drawGameBackground(Graphics g, Graphics2D g2d) {
+		// background
 		g.setColor(new Color(8, 8, 30));
-        g.fillRect(0, 0, 800, 800);
-        //dots
-        for (int x = 25; x<=775; x+= 40){
-            for (int y = 25; y<=775; y+=40){
+		g.fillRect(0, 0, 800, 800);
+		// dots
+		for (int x = 25; x <= 775; x += 40) {
+			for (int y = 25; y <= 775; y += 40) {
 				g.setColor(new Color(32, 32, 78));
-                g.fillOval(x, y, 5, 5);
-            }
-        }
+				g.fillOval(x, y, 5, 5);
+			}
+		}
 	}
 
 	public void closeMenus() {
@@ -79,11 +89,10 @@ public class PacMan {
 		return gameRunning;
 	}
 
-
-	public void drawEnvironment(){
+	public void createEnvironment() {
 		Environment[] environment = new Environment[256];
-		if (round == 1){
-			//row 1
+		if (round == 1) {
+			// row 1
 			environment[0] = new Environment(1, 1, true);
 			environment[1] = new Environment(2, 1, true);
 			environment[2] = new Environment(3, 1, true);
@@ -100,7 +109,7 @@ public class PacMan {
 			environment[13] = new Environment(14, 1, true);
 			environment[14] = new Environment(15, 1, true);
 			environment[15] = new Environment(16, 1, true);
-			//row 2
+			// row 2
 			environment[16] = new Environment(1, 2, true);
 			environment[17] = new Environment(2, 2, true);
 			environment[18] = new Environment(3, 2, true);
@@ -117,7 +126,7 @@ public class PacMan {
 			environment[29] = new Environment(14, 2, true);
 			environment[30] = new Environment(15, 2, true);
 			environment[31] = new Environment(16, 2, true);
-			//row 3
+			// row 3
 			environment[32] = new Environment(1, 3, true);
 			environment[33] = new Environment(2, 3, true);
 			environment[34] = new Environment(3, 3, true);
@@ -134,7 +143,7 @@ public class PacMan {
 			environment[45] = new Environment(14, 3, true);
 			environment[46] = new Environment(15, 3, true);
 			environment[47] = new Environment(16, 3, true);
-			//row 4
+			// row 4
 			environment[48] = new Environment(1, 4, true);
 			environment[49] = new Environment(2, 4, true);
 			environment[50] = new Environment(3, 4, true);
@@ -151,7 +160,7 @@ public class PacMan {
 			environment[61] = new Environment(14, 4, true);
 			environment[62] = new Environment(15, 4, true);
 			environment[63] = new Environment(16, 4, true);
-			//row 5
+			// row 5
 			environment[64] = new Environment(1, 5, false);
 			environment[65] = new Environment(2, 5, false);
 			environment[66] = new Environment(3, 5, false);
@@ -168,7 +177,7 @@ public class PacMan {
 			environment[77] = new Environment(14, 5, false);
 			environment[78] = new Environment(15, 5, false);
 			environment[79] = new Environment(16, 5, false);
-			//row 6
+			// row 6
 			environment[80] = new Environment(1, 6, false);
 			environment[81] = new Environment(2, 6, true);
 			environment[82] = new Environment(3, 6, true);
@@ -185,7 +194,7 @@ public class PacMan {
 			environment[93] = new Environment(14, 6, true);
 			environment[94] = new Environment(15, 6, true);
 			environment[95] = new Environment(16, 6, false);
-			//row 6
+			// row 6
 			environment[96] = new Environment(1, 6, false);
 			environment[97] = new Environment(2, 6, true);
 			environment[98] = new Environment(3, 6, true);
@@ -205,5 +214,5 @@ public class PacMan {
 		}
 	}
 	// public boolean allowMovement(Player player, String direction){}
-	
+
 }

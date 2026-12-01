@@ -35,13 +35,7 @@ public class Screen extends JPanel implements KeyListener {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
-        if (pacMan.isGameRunning()){
-            pacMan.drawGameBackground(g, g2d);
-            pacMan.drawPlayers(g, g2d);
-        }
-        else{
-            pacMan.drawMenu(g, g2d);
-        }
+        pacMan.drawGame(g, g2d);
     }
 
     // do things when keys are pressed
