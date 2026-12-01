@@ -71,7 +71,7 @@ public class Player{
         direction = "right";
     }
     public int[] getPos(){
-        position = new int[] {x, y};
+        int[] position = new int[] {x, y};
         return position;
     }
     //public int getScore(){}
