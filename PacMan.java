@@ -29,6 +29,8 @@ public class PacMan {
 	public void animate() {
 		player1.idleAnimation();
 		player2.idleAnimation();
+		player1.movePlayer();
+		player2.movePlayer();
 	}
 
 	public void drawScore(boolean gameRunning) {

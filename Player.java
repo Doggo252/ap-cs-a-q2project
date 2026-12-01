@@ -5,6 +5,7 @@ public class Player{
     private double startAngle, fillAngle;
     private boolean poweredUp, opening;
     private Color yellow;
+    private String direction;
 
     public Player(int x, int y){
         yellow = new Color(255, 214, 0);
@@ -15,6 +16,7 @@ public class Player{
         startAngle = 36;
         fillAngle = 288;
         opening = true;
+        direction = "right";
     }
     public void drawPlayer(Graphics g, Graphics2D g2d){
         g2d.setColor(yellow);
@@ -22,32 +24,51 @@ public class Player{
     }
     public void idleAnimation(){
         int amount = 15;
-        if (startAngle >= 45){
-            opening = false;
-        }
-        if (startAngle <= 0){
-            opening = true;
-        }
-        if (opening){
-            startAngle += amount;
-            fillAngle -= (2 * amount);
-        }
-        else{
-            startAngle -= amount;
-            fillAngle += (2 * amount);
+        if (direction.equals("right")){
+            if (startAngle >= 45){
+                opening = false;
+            }
+            if (startAngle <= 0){
+                opening = true;
+            }
+            if (opening){
+                startAngle += amount;
+                fillAngle -= (2 * amount);
+            }
+            else{
+                startAngle -= amount;
+                fillAngle += (2 * amount);
+            }
         }
     }
+
+    public void movePlayer(){
+        if (direction.equals("up")){
+            y -= moveSpeed;
+        }
+        if (direction.equals("left")){
+            x -= moveSpeed;
+        }
+        if (direction.equals("down")){
+            y += moveSpeed;
+        }
+        if (direction.equals("right")){
+            x += moveSpeed;
+        }
+        
+    }
+
     public void moveUp(){
-        y -= moveSpeed;
+        direction = "up";
     }
     public void moveDown(){
-        y += moveSpeed;
+        direction = "down";
     }
     public void moveLeft(){
-        x -= moveSpeed;
+        direction = "left";
     }
     public void moveRight(){
-        x += moveSpeed;
+        direction = "right";
     }
     //public int[] getPos(){}
     //public int getScore(){}
