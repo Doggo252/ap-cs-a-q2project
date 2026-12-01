@@ -92,7 +92,7 @@ public class PacMan {
 	public void createEnvironment() {
 		Environment[] environment = new Environment[256];
 		if (round == 1) {
-			// row 1
+			//row 1
 			environment[0] = new Environment(1, 1, true);
 			environment[1] = new Environment(2, 1, true);
 			environment[2] = new Environment(3, 1, true);
@@ -109,7 +109,7 @@ public class PacMan {
 			environment[13] = new Environment(14, 1, true);
 			environment[14] = new Environment(15, 1, true);
 			environment[15] = new Environment(16, 1, true);
-			// row 2
+			//row 2
 			environment[16] = new Environment(1, 2, true);
 			environment[17] = new Environment(2, 2, true);
 			environment[18] = new Environment(3, 2, true);
@@ -126,7 +126,7 @@ public class PacMan {
 			environment[29] = new Environment(14, 2, true);
 			environment[30] = new Environment(15, 2, true);
 			environment[31] = new Environment(16, 2, true);
-			// row 3
+			//row 3
 			environment[32] = new Environment(1, 3, true);
 			environment[33] = new Environment(2, 3, true);
 			environment[34] = new Environment(3, 3, true);
@@ -143,7 +143,7 @@ public class PacMan {
 			environment[45] = new Environment(14, 3, true);
 			environment[46] = new Environment(15, 3, true);
 			environment[47] = new Environment(16, 3, true);
-			// row 4
+			//row 4
 			environment[48] = new Environment(1, 4, true);
 			environment[49] = new Environment(2, 4, true);
 			environment[50] = new Environment(3, 4, true);
@@ -160,7 +160,7 @@ public class PacMan {
 			environment[61] = new Environment(14, 4, true);
 			environment[62] = new Environment(15, 4, true);
 			environment[63] = new Environment(16, 4, true);
-			// row 5
+			//row 5
 			environment[64] = new Environment(1, 5, false);
 			environment[65] = new Environment(2, 5, false);
 			environment[66] = new Environment(3, 5, false);
@@ -177,7 +177,7 @@ public class PacMan {
 			environment[77] = new Environment(14, 5, false);
 			environment[78] = new Environment(15, 5, false);
 			environment[79] = new Environment(16, 5, false);
-			// row 6
+			//row 6
 			environment[80] = new Environment(1, 6, false);
 			environment[81] = new Environment(2, 6, true);
 			environment[82] = new Environment(3, 6, true);
@@ -194,23 +194,40 @@ public class PacMan {
 			environment[93] = new Environment(14, 6, true);
 			environment[94] = new Environment(15, 6, true);
 			environment[95] = new Environment(16, 6, false);
-			// row 6
-			environment[96] = new Environment(1, 6, false);
-			environment[97] = new Environment(2, 6, true);
-			environment[98] = new Environment(3, 6, true);
-			environment[99] = new Environment(4, 6, true);
-			environment[100] = new Environment(5, 6, true);
-			environment[101] = new Environment(6, 6, false);
-			environment[102] = new Environment(7, 6, true);
-			environment[103] = new Environment(8, 6, false);
-			environment[104] = new Environment(9, 6, true);
-			environment[105] = new Environment(10, 6, true);
-			environment[106] = new Environment(11, 6, false);
-			environment[107] = new Environment(12, 6, true);
-			environment[108] = new Environment(13, 6, true);
-			environment[109] = new Environment(14, 6, true);
-			environment[110] = new Environment(15, 6, true);
-			environment[111] = new Environment(16, 6, false);
+			//row 7
+			environment[96] = new Environment(1, 7, false);
+			environment[97] = new Environment(2, 7, false);
+			environment[98] = new Environment(3, 7, false);
+			environment[99] = new Environment(4, 7, false);
+			environment[100] = new Environment(5, 7, false);
+			environment[101] = new Environment(6, 7, false);
+			environment[102] = new Environment(7, 7, false);
+			environment[103] = new Environment(8, 7, false);
+			environment[104] = new Environment(9, 7, false);
+			environment[105] = new Environment(10, 7, false);
+			environment[106] = new Environment(11, 7, false);
+			environment[107] = new Environment(12, 7, false);
+			environment[108] = new Environment(13, 7, false);
+			environment[109] = new Environment(14, 7, false);
+			environment[110] = new Environment(15, 7, false);
+			environment[111] = new Environment(16, 7, false);
+			//row 8
+			environment[112] = new Environment(1, 8, true);
+			environment[113] = new Environment(2, 8, false);
+			environment[114] = new Environment(3, 8, true);
+			environment[115] = new Environment(4, 8, true);
+			environment[116] = new Environment(5, 8, true);
+			environment[117] = new Environment(6, 8, false);
+			environment[118] = new Environment(7, 8, false);
+			environment[119] = new Environment(8, 8, false);
+			environment[120] = new Environment(9, 8, false);
+			environment[121] = new Environment(10, 8, false);
+			environment[122] = new Environment(11, 8, false);
+			environment[123] = new Environment(12, 8, false);
+			environment[124] = new Environment(13, 8, false);
+			environment[125] = new Environment(14, 8, false);
+			environment[126] = new Environment(15, 8, false);
+			environment[127] = new Environment(16, 8, false);
 		}
 	}
 	// public boolean allowMovement(Player player, String direction){}
