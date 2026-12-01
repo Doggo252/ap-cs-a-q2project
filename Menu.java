@@ -179,6 +179,10 @@ public class Menu implements ActionListener {
         if (e.getSource() == playButton) {
             System.out.println("Play Button Pressed");
             startGame.run();
+            playButton.setVisible(false);
+            helpButton.setVisible(false);
+            settingsButton.setVisible(false);
+            screen.repaint();
         }
         if (e.getSource() == helpButton) {
             System.out.println("Help Button Pressed");

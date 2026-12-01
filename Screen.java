@@ -35,8 +35,13 @@ public class Screen extends JPanel implements KeyListener {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
-        pacMan.drawMenu(g, g2d);
-
+        if (pacMan.isGameRunning()){
+            pacMan.drawGameBackground(g, g2d);
+            pacMan.drawPlayers(g, g2d);
+        }
+        else{
+            pacMan.drawMenu(g, g2d);
+        }
     }
 
     // do things when keys are pressed
@@ -48,7 +53,22 @@ public class Screen extends JPanel implements KeyListener {
     }
 
     public void animate() {
-        
+        while(true){
+            //pause for .01 second
+            try {
+                Thread.sleep(100);    // 10 milliseconds
+            } catch(InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            }
+            
+            // Add the code that "moves" your objects here. 
+           pacMan.animate();
+            
+            /* Repaint the graphics drawn. You MUST have this in your code
+              because each time an object is moved, the panel needs to 
+              be updated. */
+            repaint();
+        }
     }
 
     // required keyListener interface methods
