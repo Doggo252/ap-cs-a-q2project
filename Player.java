@@ -70,7 +70,10 @@ public class Player{
     public void moveRight(){
         direction = "right";
     }
-    //public int[] getPos(){}
+    public int[] getPos(){
+        position = new int[] {x, y};
+        return position;
+    }
     //public int getScore(){}
 
 }
