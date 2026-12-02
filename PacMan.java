@@ -28,18 +28,21 @@ public class PacMan {
 	}
 
 	public void animate() {
+		//open close mouth animation
 		player1.idleAnimation();
 		player2.idleAnimation();
 	}
 
 	public void update(){
 		if (gameRunning){
+			//if the player can move in their buffed direction, change that to their current direction
 			if (allowMovement(1, player1.getNextDirection())){
 				player1.setDirection(player1.getNextDirection());
 			}
 			if (allowMovement(2, player2.getNextDirection())){
 				player2.setDirection(player2.getNextDirection());
 			}
+			//move the player in their current direction if they're allowed to
 			if (allowMovement(1, player1.getDirection())){
 				player1.movePlayer();
 			}
@@ -69,11 +72,13 @@ public class PacMan {
 		gameRunning = true;
 	}
 
+	//draw the actual pacMan
 	public void drawPlayers(Graphics g, Graphics2D g2d) {
 		player1.drawPlayer(g, g2d);
 		player2.drawPlayer(g, g2d);
 	}
 
+	//draw map, player, background color, and players if the game is running, else draw the menu
 	public void drawGame(Graphics g, Graphics2D g2d) {
 		if (gameRunning) {
 			drawGameBackground(g, g2d);
@@ -87,10 +92,10 @@ public class PacMan {
 	}
 
 	public void drawGameBackground(Graphics g, Graphics2D g2d) {
-		// background
+		//background
 		g.setColor(new Color(8, 8, 30));
 		g.fillRect(0, 0, 800, 800);
-		// dots
+		//dots
 		for (int x = 25; x <= 775; x += 40) {
 			for (int y = 25; y <= 775; y += 40) {
 				g.setColor(new Color(32, 32, 78));
@@ -108,7 +113,7 @@ public class PacMan {
 	}
 
 	public void createEnvironment() {
-		//a variable so i can easiky see which tiles are filled on the map
+		//a variable so i can easily see which tiles are filled on the map
 		int x = 1;
 		int[] map = new int[256];
 		int column = 1;
@@ -156,6 +161,7 @@ public class PacMan {
 		
 	}
 	public boolean allowMovement(int player, String direction){
+		//get current attributes of the player
 		int x, y;
 		String currentDirection;
 		if (player == 1){
@@ -212,11 +218,12 @@ public class PacMan {
 			playerGridY += 1;
 		}
 
+		//check for index out of bounds, currently stops player from moving
 		if (playerGridX < 1 || playerGridY < 1  || playerGridX > 16 || playerGridY > 16){
 			return false;
 		}
 
-		//do the final check
+		//do the final check to see if the tile is a wall
 		return (!environment[((playerGridY-1)*16) + (playerGridX-1)].getFilledTile());
 	}
 
