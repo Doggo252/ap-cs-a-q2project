@@ -1,4 +1,3 @@
-
 //graphics
 import javax.swing.*;
 import java.awt.*;
@@ -227,6 +226,7 @@ public class PacMan {
 		return (!environment[((playerGridY-1)*16) + (playerGridX-1)].getFilledTile());
 	}
 
+	//when the player presses a key, set their next direction to that
 	public void movePlayer(String direction, int player){
 		if (player == 1){
 			player1.setNextDirection(direction);

@@ -19,10 +19,14 @@ public class Player{
         direction = "right";
         nextDirection = "right";
     }
+
+    //draw the actual pacman
     public void drawPlayer(Graphics g, Graphics2D g2d){
         g2d.setColor(yellow);
         g2d.fillArc(x, y, diameter, diameter, (int) startAngle, (int) fillAngle);
     }
+
+    //run the idle animation
     public void idleAnimation(){
         int amount = 15;
         if (opening){
@@ -55,6 +59,7 @@ public class Player{
         fillAngle = 360 - 2 * mouth;
     }
 
+    //move the player
     public void movePlayer(){
         if (direction.equals("up")){
             y -= moveSpeed;
@@ -71,11 +76,13 @@ public class Player{
         
     }
 
+    //return player position
     public int[] getPos(){
         int[] position = new int[] {x, y};
         return position;
     }
 
+    //direction getters and setters
     public String getDirection(){
         return direction;
     }

@@ -79,12 +79,6 @@ public class Menu implements ActionListener {
         settingsButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); //change the cursor to a grab cursor when hovering over the button
     }
 
-    public void animate() {
-    }
-
-    public void updateMenu() {
-    }
-
     public void drawMenu(Graphics g, Graphics2D g2d) {
         //background
         drawRect(g, 0, 0, 800, 800, background);
@@ -197,6 +191,7 @@ public class Menu implements ActionListener {
     }
 
     public void closeMenus(){
+        //set the menu back to default when the close button is pressed
         menu = "default";
     }
 

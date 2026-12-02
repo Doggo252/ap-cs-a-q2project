@@ -75,6 +75,8 @@ public class Screen extends JPanel implements KeyListener {
         repaint();
     }
 
+    //move the pacman always (so game feels smooth), and animate the mouth on the animation interval
+    //sleep for 5 milliseconds to not use too much resources
     public void animate() {
         while (true){
             try {
@@ -96,10 +98,7 @@ public class Screen extends JPanel implements KeyListener {
 
     // required keyListener interface methods
     @Override
-    public void keyTyped(KeyEvent e) {
-    }
-
+    public void keyTyped(KeyEvent e) {}
     @Override
-    public void keyReleased(KeyEvent e) {
-    }
+    public void keyReleased(KeyEvent e) {}
 }
