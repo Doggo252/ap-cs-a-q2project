@@ -10,6 +10,7 @@ import java.awt.event.KeyEvent;
 public class Screen extends JPanel implements KeyListener {
     // instance variables
     private PacMan pacMan;
+    private Stopwatch animationTimer, moveTimer;
 
     // initialization constructor
     public Screen() {
@@ -22,6 +23,8 @@ public class Screen extends JPanel implements KeyListener {
 
         // instantiate/initialize object/variable
         pacMan = new PacMan(this);
+        animationTimer = new Stopwatch();
+        moveTimer = new Stopwatch();
     }
 
     // set the size of the JPanel container
@@ -73,20 +76,20 @@ public class Screen extends JPanel implements KeyListener {
     }
 
     public void animate() {
-        while(true){
-            //pause for .01 second
+        while (true){
             try {
-                Thread.sleep(100);    // 10 milliseconds
-            } catch(InterruptedException ex) {
-                Thread.currentThread().interrupt();
+                Thread.sleep(5);
             }
-            
-            // Add the code that "moves" your objects here. 
-           pacMan.animate();
-            
-            /* Repaint the graphics drawn. You MUST have this in your code
-              because each time an object is moved, the panel needs to 
-              be updated. */
+            catch (Exception e){}
+
+            if (animationTimer.hasTimePassed(0.05)){
+                pacMan.animate();
+                animationTimer.start();
+            }
+            if (moveTimer.hasTimePassed(0.016)){
+                pacMan.update();
+                moveTimer.start();
+            }
             repaint();
         }
     }

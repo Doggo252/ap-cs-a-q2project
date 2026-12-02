@@ -1,22 +1,23 @@
 import java.awt.*;
 
 public class Player{
-    private int x, y, diameter, moveSpeed, size, score, pelletsCollected, ghostsEaten;
+    private int x, y, diameter, moveSpeed, size, score, pelletsCollected, ghostsEaten, mouth, base;
     private double startAngle, fillAngle;
     private boolean poweredUp, opening;
     private Color yellow;
-    private String direction;
+    private String direction, nextDirection;
 
     public Player(int x, int y){
         yellow = new Color(255, 214, 0);
         this.x = x;
         this.y = y;
-        diameter = 40;
-        moveSpeed = 5;
+        diameter = 50;
+        moveSpeed = 2;
         startAngle = 36;
         fillAngle = 288;
         opening = true;
         direction = "right";
+        nextDirection = "right";
     }
     public void drawPlayer(Graphics g, Graphics2D g2d){
         g2d.setColor(yellow);
@@ -24,22 +25,34 @@ public class Player{
     }
     public void idleAnimation(){
         int amount = 15;
-        if (direction.equals("right")){
-            if (startAngle >= 45){
-                opening = false;
-            }
-            if (startAngle <= 0){
-                opening = true;
-            }
-            if (opening){
-                startAngle += amount;
-                fillAngle -= (2 * amount);
-            }
-            else{
-                startAngle -= amount;
-                fillAngle += (2 * amount);
-            }
+        if (opening){
+            mouth += amount;
         }
+        else {
+            mouth -= amount;
+        }
+        if (mouth >= 45){
+            opening = false;
+        }
+        if (mouth <= 0){
+            opening = true;
+        }
+        
+        if (direction.equals("right")){
+            base = 0;
+        }
+        if (direction.equals("up")){
+            base = 90;
+        }
+        if (direction.equals("left")){
+            base = 180;
+        }
+        if (direction.equals("down")){
+            base = 270;
+        }
+
+        startAngle = base + mouth;
+        fillAngle = 360 - 2 * mouth;
     }
 
     public void movePlayer(){
@@ -58,22 +71,24 @@ public class Player{
         
     }
 
-    public void moveUp(){
-        direction = "up";
-    }
-    public void moveDown(){
-        direction = "down";
-    }
-    public void moveLeft(){
-        direction = "left";
-    }
-    public void moveRight(){
-        direction = "right";
-    }
     public int[] getPos(){
         int[] position = new int[] {x, y};
         return position;
     }
+
+    public String getDirection(){
+        return direction;
+    }
+    public void setDirection(String direction){
+        this.direction = direction;
+    }
+    public String getNextDirection(){
+        return nextDirection;
+    }
+    public void setNextDirection(String nextDirection){
+        this.nextDirection = nextDirection;
+    }
+
     //public int getScore(){}
 
 }

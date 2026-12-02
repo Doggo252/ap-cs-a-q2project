@@ -19,7 +19,7 @@ public class PacMan {
 	// constructor
 	public PacMan(Screen screen) {
 		menu = new Menu(screen, this::startGame);
-		player1 = new Player(100, 100);
+		player1 = new Player(250, 100);
 		player2 = new Player(500, 500);
 		gameRunning = false;
 		round = 1;
@@ -30,8 +30,23 @@ public class PacMan {
 	public void animate() {
 		player1.idleAnimation();
 		player2.idleAnimation();
-		player1.movePlayer();
-		player2.movePlayer();
+	}
+
+	public void update(){
+		if (gameRunning){
+			if (allowMovement(1, player1.getNextDirection())){
+				player1.setDirection(player1.getNextDirection());
+			}
+			if (allowMovement(2, player2.getNextDirection())){
+				player2.setDirection(player2.getNextDirection());
+			}
+			if (allowMovement(1, player1.getDirection())){
+				player1.movePlayer();
+			}
+			if (allowMovement(2, player2.getDirection())){
+				player2.movePlayer();
+			}
+		}
 	}
 
 	public void drawScore(boolean gameRunning) {
@@ -142,63 +157,75 @@ public class PacMan {
 	}
 	public boolean allowMovement(int player, String direction){
 		int x, y;
+		String currentDirection;
 		if (player == 1){
 			x = player1.getPos()[0];
 			y = player1.getPos()[1];
+			currentDirection = player1.getDirection();
 		}
 		else{
 			x = player2.getPos()[0];
 			y = player2.getPos()[1];
+			currentDirection = player2.getDirection();
 		}
-		int playerGridX = (int) (x/50);
-		int playerGridY = (int) (y/50);
 
-		//find the grid space that is in the direction selected
-		if (direction.equalsIgnoreCase("up")){
-			return environment[((playerGridY-2)*16) + (playerGridX-1)].getFilledTile();
+		//calculate which grid the player is in
+		int playerGridX = (int) (x/50 + 1);
+		int playerGridY = (int) (y/50 + 1);
+
+		//player not lined up with a square, they're only allowed to move along the same axis
+		if (x % 50 != 0 || y % 50 != 0){ 
+			if (currentDirection.equals("up")){
+				if (direction.equals("up") || direction.equals("down")){
+					return true;
+				}
+			}
+			else if (currentDirection.equals("down")){
+				if (direction.equals("up") || direction.equals("down")){
+					return true;
+				}
+			}
+			else if (currentDirection.equals("left")){
+				if (direction.equals("left") || direction.equals("right")){
+					return true;
+				}
+			}
+			else if (currentDirection.equals("right")){
+				if (direction.equals("left") || direction.equals("right")){
+					return true;
+				}
+			}
+			return false;
 		}
-		else if (direction.equalsIgnoreCase("down")){
-			return environment[((playerGridY)*16) + (playerGridX-1)].getFilledTile();
+
+		//calculate the next square the player is going to be in
+		if (direction.equals("left")){
+			playerGridX -= 1;
 		}
-		else if (direction.equalsIgnoreCase("left")){
-			return environment[((playerGridY-1)*16) + (playerGridX-2)].getFilledTile();
+		else if (direction.equals("right")){
+			playerGridX += 1;
 		}
-		else if (direction.equalsIgnoreCase("right")){
-			return environment[((playerGridY-1)*16) + (playerGridX)].getFilledTile();
+		else if (direction.equals("up")){
+			playerGridY -= 1;
 		}
-		//print to see if its breaking
-		System.out.println("THE ALLOW MOVEMENT METHOD IS BROKEN");
-		return false;
+		else if (direction.equals("down")){
+			playerGridY += 1;
+		}
+
+		if (playerGridX < 1 || playerGridY < 1  || playerGridX > 16 || playerGridY > 16){
+			return false;
+		}
+
+		//do the final check
+		return (!environment[((playerGridY-1)*16) + (playerGridX-1)].getFilledTile());
 	}
 
 	public void movePlayer(String direction, int player){
 		if (player == 1){
-			if (direction.equals("up")){
-				player1.moveUp();
-			}
-			if (direction.equals("down")){
-				player1.moveDown();
-			}
-			if (direction.equals("left")){
-				player1.moveLeft();
-			}
-			if (direction.equals("right")){
-				player1.moveRight();
-			}
+			player1.setNextDirection(direction);
 		}
 		else if (player == 2){
-			if (direction.equals("up")){
-				player2.moveUp();
-			}
-			if (direction.equals("down")){
-				player2.moveDown();
-			}
-			if (direction.equals("left")){
-				player2.moveLeft();
-			}
-			if (direction.equals("right")){
-				player2.moveRight();
-			}
+			player2.setNextDirection(direction);
 		}
 	}
 }

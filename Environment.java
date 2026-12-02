@@ -13,22 +13,7 @@ public class Environment{
 		background = new Color(8, 8, 30);
 		wall = new Color(50, 80, 255);
     }
-    public void animate(){
-		while(true){
-			//wait for .01 second
-			try {
-			    Thread.sleep(10);
-			} catch(InterruptedException ex) {
-			    Thread.currentThread().interrupt();
-			}
-			
-			// Add move methods here
-			
-			//repaint the graphics drawn
-			//repaint();
-		}
-
-	}
+	
 	public boolean getFilledTile(){
 		if (filled){
 			return true;
