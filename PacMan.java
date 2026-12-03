@@ -139,6 +139,9 @@ public class PacMan {
 				each.drawEnvironment(g);
 			}
 			*/
+			for (Pellet each : pellets){
+				each.drawPellet(g);
+			}
 			g.drawImage(gameMap, 0, 0, null);
 			drawPlayers(g, g2d);
 		} else {
