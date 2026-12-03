@@ -61,6 +61,16 @@ public class PacMan {
 			if (allowMovement(2, player2.getDirection())){
 				player2.movePlayer();
 			}
+			//off screen checks, 16 for each player
+			int x1 = player1.getPos()[0];
+			int y1 = player1.getPos()[1];
+			String currentDirection = player1.getDirection();
+			if (x1 == 0 && currentDirection.equals("left")){
+				player1.setPos(750, y1);
+			}
+			if (x1 == 750 && currentDirection.equals("right")){
+				player1.setPos(0, y1);
+			}
 		}
 	}
 

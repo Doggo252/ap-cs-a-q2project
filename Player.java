@@ -87,6 +87,11 @@ public class Player{
         return position;
     }
 
+    public void setPos(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
+
     //direction getters and setters
     public String getDirection(){
         return direction;
