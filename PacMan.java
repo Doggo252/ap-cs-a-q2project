@@ -32,6 +32,7 @@ public class PacMan {
 		environment = new Environment[256];
 		pellets = new Pellet[256];
 		createEnvironment();
+		createPelletFormation();
 		try {
             gameMap = ImageIO.read(new File("maze.png"));
         } catch (IOException e) {
@@ -139,10 +140,10 @@ public class PacMan {
 				each.drawEnvironment(g);
 			}
 			*/
+			g.drawImage(gameMap, 0, 0, null);
 			for (Pellet each : pellets){
 				each.drawPellet(g);
 			}
-			g.drawImage(gameMap, 0, 0, null);
 			drawPlayers(g, g2d);
 		} else {
 			menu.drawMenu(g, g2d);

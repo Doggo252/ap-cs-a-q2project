@@ -5,13 +5,13 @@ import javax.imageio.ImageIO;
 
 public class Pellet{
     //instance variables
-    private int xCoordinate, yCoordinate;
+    private int x, y;
     private boolean filled;
     private BufferedImage pellet;
     //initialization constructor
-    public Pellet(int xCoordinate, int yCoordinate, boolean filled){
-        this.xCoordinate = xCoordinate;
-        this.yCoordinate = yCoordinate;
+    public Pellet(int x, int y, boolean filled){
+        this.x = x;
+        this.y = y;
 		this.filled = filled;
         try {
             pellet = ImageIO.read(new File("pellet.png"));
@@ -30,7 +30,7 @@ public class Pellet{
     //draw pellet
     public void drawPellet(Graphics g){
         if (filled){
-			g.drawImage(pellet, xCoordinate, yCoordinate, null);
+			g.drawImage(pellet, (x-1)*50, (y-1)*50, null);
 		}
     }
 
