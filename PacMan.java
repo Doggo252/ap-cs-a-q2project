@@ -51,17 +51,12 @@ public class PacMan {
 		}
 	}
 
-	public void drawScore(boolean gameRunning) {
-	}
 	/*
 	 * public void checkCollisionGhost(Ghost[] ghosts){}
 	 * public void checkCollisionPellet(Pellet[] pellets){}
 	 * public void checkCollisionPowerUp(PowerUp[] powerUps){}
 	 * public void checkCollisionPlayer(Player player){}
 	 */
-
-	public void drawPellets() {
-	}
 
 	public void updateScore() {
 	}
