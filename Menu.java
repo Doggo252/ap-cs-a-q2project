@@ -208,35 +208,12 @@ public class Menu implements ActionListener {
 		g.setColor(color); // set color
 		g.fillRect(x, y, length, width); // draw the rect
 	}
-	// uses graphics2D to draw a line - since Graphics doesn't have this. It takes
-	// the width of the line, end points, and color
-	private void drawLine(Graphics2D g2d, int width, int x1, int y1, int x2, int y2, Color color) {
-		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); // smooth diagonal lines
-		g2d.setStroke(new BasicStroke(width, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER)); // thickness set to width, rect like edges, chained lines
-		g2d.setColor(color); // set color
-		g2d.drawLine(x1, y1, x2, y2); // draw the line
-	}
 	// writes text (using graphics2d), given location, text, font/size, and color
 	private void writeText(Graphics2D g2d, int x, int y, String text, Font font, Color color) {
 		g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON); // smooth text
 		g2d.setFont(font);
 		g2d.setColor(color);
 		g2d.drawString(text, x, y);
-	}
-    // draw a quadrilateral given 4 points and color
-	private void drawQuad(Graphics g, int x1, int y1, int x2, int y2, int x3, int y3, int x4, int y4, Color color) {
-		int[] xArray = new int[4];
-		int[] yArray = new int[4];
-		xArray[0] = x1;
-		xArray[1] = x2;
-		xArray[2] = x3;
-		xArray[3] = x4;
-		yArray[0] = y1;
-		yArray[1] = y2;
-		yArray[2] = y3;
-		yArray[3] = y4;
-		g.setColor(color);
-		g.fillPolygon(xArray, yArray, 4);
 	}
 	// quad outline
 	private void outlineRoundRect(Graphics2D g2d, int thickness, int roundness, int x, int y, int width, int height, Color color) {
