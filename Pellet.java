@@ -1,13 +1,12 @@
 public class Pellet{
     //instance variables
-    private int x, y, width, height;
+    private int xCoordinate, yCoordinate;
+    private boolean filled;
     //initialization constructor
-    public Pellet(int x, int y, int width, int height){
-        this.x = x;
-        this.y = y;
-        this.width = width;
-        this.height = height;
-        
+    public Pellet(int xCoordinate, int yCoordinate, boolean filled){
+        this.xCoordinate = xCoordinate;
+        this.yCoordinate = yCoordinate;
+		this.filled = filled;
     }
     //animate
     public void animate(){
