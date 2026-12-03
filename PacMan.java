@@ -138,12 +138,12 @@ public class PacMan {
 				x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x,    
 				x,x,x,x,x,0,0,0,0,0,0,x,x,x,x,x,    
 				0,0,0,0,0,0,x,0,x,x,0,0,0,0,0,0,    
-				x,x,x,x,x,0,x,0,x,x,0,x,x,x,x,x,    
+				x,x,0,x,x,0,x,0,x,x,0,x,x,0,x,x,    
 				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 				x,0,x,x,x,0,x,x,x,x,0,x,x,x,0,x,
 				x,0,x,x,x,0,x,x,x,x,0,x,x,x,0,x,
 				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-				x,x,x,x,x,0,x,x,0,x,0,x,x,x,x,x,
+				x,x,0,x,x,0,x,x,0,x,0,x,x,0,x,x,
 				0,0,0,0,0,0,x,x,0,x,0,0,0,0,0,0,    
 				x,x,x,x,x,0,0,0,0,0,0,x,x,x,x,x,  
 				x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x, 
@@ -245,5 +245,9 @@ public class PacMan {
 		else if (player == 2){
 			player2.setNextDirection(direction);
 		}
+	}
+
+	public void createPelletFormations(){
+
 	}
 }
