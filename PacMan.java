@@ -6,8 +6,6 @@ import java.io.*;
 import javax.imageio.ImageIO;
 
 
-
-
 public class PacMan {
 	// instance variables
 	private Environment[] environment;
@@ -21,6 +19,7 @@ public class PacMan {
 	private int round;
 	private boolean gameRunning;
 	private BufferedImage gameMap;
+	private Stopwatch animationTimer, moveTimer;
 
 	// constructor
 	public PacMan(Screen screen) {
@@ -36,65 +35,74 @@ public class PacMan {
         } catch (IOException e) {
             e.printStackTrace();
         }
+		animationTimer = new Stopwatch();
+        moveTimer = new Stopwatch();
 
 	}
 
 	public void animate() {
-		//open close mouth animation
-		player1.idleAnimation();
-		player2.idleAnimation();
+		if (animationTimer.hasTimePassed(0.05)){
+			//open close mouth animation
+			player1.idleAnimation();
+			player2.idleAnimation();
+			animationTimer.start();
+		}
 	}
 
 	public void update(){
-		if (gameRunning){
-			int x1 = player1.getPos()[0];
-			int y1 = player1.getPos()[1];
-			String currentDirection1 = player1.getDirection();
-			String nextDirection1 = player1.getNextDirection();
-			int x2 = player2.getPos()[0];
-			int y2 = player2.getPos()[1];
-			String currentDirection2 = player2.getDirection();
-			String nextDirection2 = player2.getNextDirection();
+		if (moveTimer.hasTimePassed(0.016)){
+			if (gameRunning){
+				int x1 = player1.getPos()[0];
+				int y1 = player1.getPos()[1];
+				String currentDirection1 = player1.getDirection();
+				String nextDirection1 = player1.getNextDirection();
+				int x2 = player2.getPos()[0];
+				int y2 = player2.getPos()[1];
+				String currentDirection2 = player2.getDirection();
+				String nextDirection2 = player2.getNextDirection();
 
-			//if the player can move in their buffed direction, change that to their current direction
-			if (allowMovement(1, nextDirection1)){
-				player1.setDirection(nextDirection1);
-			}
-			if (allowMovement(2, nextDirection2)){
-				player2.setDirection(nextDirection2);
-			}
-			//move the player in their current direction if they're allowed to
-			if (allowMovement(1, currentDirection1)){
-				player1.movePlayer();
-			}
-			if (allowMovement(2, currentDirection2)){
-				player2.movePlayer();
-			}
-			//off screen checks for each player
-			if (x1 == 0 && currentDirection1.equals("left")){
-				player1.setPos(750, y1);
-			}
-			if (x1 == 750 && currentDirection1.equals("right")){
-				player1.setPos(0, y1);
-			}
-			if (y1 == 0 && currentDirection1.equals("up")){
-				player1.setPos(x1, 750);
-			}
-			if (y1 == 750 && currentDirection1.equals("down")){
-				player1.setPos(x1, 0);
-			}
+				//if the player can move in their buffed direction, change that to their current direction
+				if (allowMovement(1, nextDirection1)){
+					player1.setDirection(nextDirection1);
+				}
+				if (allowMovement(2, nextDirection2)){
+					player2.setDirection(nextDirection2);
+				}
+				//move the player in their current direction if they're allowed to
+				if (allowMovement(1, currentDirection1)){
+					player1.movePlayer();
+				}
+				if (allowMovement(2, currentDirection2)){
+					player2.movePlayer();
+				}
+				//off screen checks for each player
+				if (x1 == 0 && currentDirection1.equals("left")){
+					player1.setPos(750, y1);
+				}
+				if (x1 == 750 && currentDirection1.equals("right")){
+					player1.setPos(0, y1);
+				}
+				if (y1 == 0 && currentDirection1.equals("up")){
+					player1.setPos(x1, 750);
+				}
+				if (y1 == 750 && currentDirection1.equals("down")){
+					player1.setPos(x1, 0);
+				}
 
-			if (x2 == 0 && currentDirection2.equals("left")){
-				player2.setPos(750, y2);
-			}
-			if (x2 == 750 && currentDirection2.equals("right")){
-				player2.setPos(0, y2);
-			}
-			if (y2 == 0 && currentDirection2.equals("up")){
-				player2.setPos(x2, 750);
-			}
-			if (y2 == 750 && currentDirection2.equals("down")){
-				player2.setPos(x2, 0);
+				if (x2 == 0 && currentDirection2.equals("left")){
+					player2.setPos(750, y2);
+				}
+				if (x2 == 750 && currentDirection2.equals("right")){
+					player2.setPos(0, y2);
+				}
+				if (y2 == 0 && currentDirection2.equals("up")){
+					player2.setPos(x2, 750);
+				}
+				if (y2 == 750 && currentDirection2.equals("down")){
+					player2.setPos(x2, 0);
+				}
+
+				moveTimer.start();
 			}
 		}
 	}

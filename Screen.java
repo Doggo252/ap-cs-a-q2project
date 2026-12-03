@@ -10,7 +10,6 @@ import java.awt.event.KeyEvent;
 public class Screen extends JPanel implements KeyListener {
     // instance variables
     private PacMan pacMan;
-    private Stopwatch animationTimer, moveTimer;
 
     // initialization constructor
     public Screen() {
@@ -23,8 +22,6 @@ public class Screen extends JPanel implements KeyListener {
 
         // instantiate/initialize object/variable
         pacMan = new PacMan(this);
-        animationTimer = new Stopwatch();
-        moveTimer = new Stopwatch();
     }
 
     // set the size of the JPanel container
@@ -82,16 +79,13 @@ public class Screen extends JPanel implements KeyListener {
             try {
                 Thread.sleep(5);
             }
-            catch (Exception e){}
+            catch (Exception e){
+                e.printStackTrace();
+            }
 
-            if (animationTimer.hasTimePassed(0.05)){
-                pacMan.animate();
-                animationTimer.start();
-            }
-            if (moveTimer.hasTimePassed(0.016)){
-                pacMan.update();
-                moveTimer.start();
-            }
+            pacMan.animate();
+            pacMan.update();
+
             repaint();
         }
     }
