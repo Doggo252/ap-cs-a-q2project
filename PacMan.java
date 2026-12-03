@@ -89,9 +89,11 @@ public class PacMan {
 	public void drawGame(Graphics g, Graphics2D g2d) {
 		if (gameRunning) {
 			drawGameBackground(g, g2d);
+			/*
 			for (Environment each : environment) {
 				each.drawEnvironment(g);
 			}
+			*/
 			g.drawImage(gameMap, 0, 0, null);
 			drawPlayers(g, g2d);
 		} else {
