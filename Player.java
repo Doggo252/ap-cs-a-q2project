@@ -4,11 +4,12 @@ public class Player{
     private int x, y, diameter, moveSpeed, size, score, pelletsCollected, ghostsEaten, mouth, base;
     private double startAngle, fillAngle;
     private boolean poweredUp, opening;
-    private Color yellow;
+    private Color yellow, blue;
     private String direction, nextDirection;
 
     public Player(int x, int y){
         yellow = new Color(255, 214, 0);
+        blue = new Color(66, 191, 245);
         this.x = x;
         this.y = y;
         diameter = 50;
