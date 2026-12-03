@@ -1,6 +1,12 @@
 //graphics
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.*;
+import javax.imageio.ImageIO;
+
+
+
 
 public class PacMan {
 	// instance variables
@@ -14,6 +20,7 @@ public class PacMan {
 	private Player player1, player2;
 	private int round;
 	private boolean gameRunning;
+	private BufferedImage gameMap;
 
 	// constructor
 	public PacMan(Screen screen) {
@@ -24,6 +31,12 @@ public class PacMan {
 		round = 1;
 		environment = new Environment[256];
 		createEnvironment();
+		try {
+            gameMap = ImageIO.read(new File("maze.png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
 	}
 
 	public void animate() {
@@ -79,6 +92,7 @@ public class PacMan {
 			for (Environment each : environment) {
 				each.drawEnvironment(g);
 			}
+			g.drawImage(gameMap, 0, 0, null);
 			drawPlayers(g, g2d);
 		} else {
 			menu.drawMenu(g, g2d);
