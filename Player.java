@@ -4,12 +4,16 @@ public class Player{
     private int x, y, diameter, moveSpeed, size, score, pelletsCollected, ghostsEaten, mouth, base;
     private double startAngle, fillAngle;
     private boolean poweredUp, opening;
-    private Color yellow, blue;
+    private Color color;
     private String direction, nextDirection;
 
-    public Player(int x, int y){
-        yellow = new Color(255, 214, 0);
-        blue = new Color(66, 191, 245);
+    public Player(int x, int y, String color){
+        if (color.equalsIgnoreCase("yellow")){
+            this.color = new Color(255, 214, 0);
+        }
+        else{
+            this.color = new Color(5, 232, 252);
+        }
         this.x = x;
         this.y = y;
         diameter = 50;
@@ -23,7 +27,7 @@ public class Player{
 
     //draw the actual pacman
     public void drawPlayer(Graphics g, Graphics2D g2d){
-        g2d.setColor(yellow);
+        g2d.setColor(color);
         g2d.fillArc(x, y, diameter, diameter, (int) startAngle, (int) fillAngle);
     }
 

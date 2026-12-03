@@ -25,8 +25,8 @@ public class PacMan {
 	// constructor
 	public PacMan(Screen screen) {
 		menu = new Menu(screen, this::startGame);
-		player1 = new Player(250, 100);
-		player2 = new Player(500, 500);
+		player1 = new Player(250, 100, "yellow");
+		player2 = new Player(500, 50, "blue");
 		gameRunning = false;
 		round = 1;
 		environment = new Environment[256];
