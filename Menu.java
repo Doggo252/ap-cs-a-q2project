@@ -12,7 +12,7 @@ public class Menu implements ActionListener {
     private JButton playButton, helpButton, settingsButton;
     private Color black, white, background, foreground, yellow;
     private Runnable startGame;
-    private Font pacManFont1, pacManFont, pacManBig, pacManMed, pacManSmall;
+    private Font pacManFontDefault, pacManFont, pacManBig, pacManMed, pacManSmall;
     private Screen screen;
 
     public Menu(Screen screen, Runnable startGame) {
@@ -27,16 +27,16 @@ public class Menu implements ActionListener {
 
         //button font
         try {
-            pacManFont1 = Font.createFont(Font.TRUETYPE_FONT, new File("PacManFont.ttf"));
+            pacManFontDefault = Font.createFont(Font.TRUETYPE_FONT, new File("PacManFont.ttf"));
         }
         catch(Exception e){
-            pacManFont1 = new Font("Monospaced", Font.BOLD, 18);
+            pacManFontDefault = new Font("Monospaced", Font.BOLD, 18);
         }
         
-        pacManFont = pacManFont1.deriveFont(16f);
-        pacManBig = pacManFont1.deriveFont(80f);
-        pacManMed = pacManFont1.deriveFont(24f);
-        pacManSmall = pacManFont1.deriveFont(12f);
+        pacManFont = pacManFontDefault.deriveFont(16f);
+        pacManBig = pacManFontDefault.deriveFont(80f);
+        pacManMed = pacManFontDefault.deriveFont(24f);
+        pacManSmall = pacManFontDefault.deriveFont(12f);
 
         //play button
         playButton = new JButton("Play");
