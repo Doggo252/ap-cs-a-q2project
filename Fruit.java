@@ -1,13 +1,11 @@
 public class Fruit{
     //instance variables
-    private int x, y, width, height;
+    private int column, row;
     private String type;
     //initialization constructor
-    public Fruit(int x, int y, int width, int height){
-        this.x = x;
-        this.y = y;
-        this.width = width;
-        this.height = height;
+    public Fruit(int column, int row){
+        this.column = column;
+        this.row = row;
         int fruitNum = (int) (Math.random() * 5 + 1);
         if (fruitNum == 1){
             type = "Cherry";
@@ -42,4 +40,5 @@ public class Fruit{
 		}
 
 	}
+
 }

@@ -19,7 +19,7 @@ public class PacMan {
 	private int round;
 	private boolean gameRunning;
 	private BufferedImage gameMap;
-	private Stopwatch animationTimer, moveTimer;
+	private Stopwatch animationTimer, moveTimer, fruitTimer;
 
 	// constructor
 	public PacMan(Screen screen) {
@@ -432,5 +432,9 @@ public class PacMan {
 				}
 			}
 		}
+	}
+
+	public void spawnFruit(){
+		
 	}
 }
