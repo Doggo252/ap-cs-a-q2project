@@ -106,8 +106,7 @@ public class PacMan {
 
 				moveTimer.start();
 
-				checkCollisionPellet(pellets, 1);
-				checkCollisionPellet(pellets, 2);
+				checkCollisionPellet(pellets);
 			}
 		}
 	}
@@ -406,33 +405,30 @@ public class PacMan {
 		column = 1;
 	}
 
-	public void checkCollisionPellet(Pellet[] pellets, int player){
+	public void checkCollisionPellet(Pellet[] pellets){
 		//get current attributes of the player
-		int x, y;
-		if (player == 1){
-			x = player1.getPos()[0];
-			y = player1.getPos()[1];
-		}
-		else{
-			x = player2.getPos()[0];
-			y = player2.getPos()[1];
-		}
+		int x1, y1, x2, y2;
+		x1 = player1.getPos()[0];
+		y1 = player1.getPos()[1];
+		x2 = player2.getPos()[0];
+		y2 = player2.getPos()[1];
 
 		//calculate which grid the player is in
-		int playerGridX = (int) ((x+25)/50 + 1);
-		int playerGridY = (int) ((y+25)/50 + 1);
+		int playerGridX1 = (int) ((x1+25)/50 + 1);
+		int playerGridY1 = (int) ((y1+25)/50 + 1);
+		int playerGridX2 = (int) ((x2+25)/50 + 1);
+		int playerGridY2 = (int) ((y2+25)/50 + 1);
 		for (Pellet each : pellets){
 			int pelletGridX = each.getColumn();
 			int pelletGridY = each.getRow();
 			if (each.getFilledPelletTile()){
-				if ((playerGridX == pelletGridX) && (playerGridY == pelletGridY)){
+				if ((playerGridX1 == pelletGridX) && (playerGridY1 == pelletGridY)){
 					each.pelletEaten();
-					if (player == 1){
-						player1.addPelletCollected();
-					}
-					else if (player == 2){
-						player2.addPelletCollected();
-					}
+					player1.addPelletCollected();
+				}
+				if ((playerGridX2 == pelletGridX) && (playerGridY2 == pelletGridY)){
+					each.pelletEaten();
+					player2.addPelletCollected();
 				}
 			}
 		}
