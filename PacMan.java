@@ -10,10 +10,6 @@ public class PacMan {
 	// instance variables
 	private Environment[] environment;
 	private Pellet[] pellets;
-	/*
-	 * private Ghost[] ghosts;
-	 * private PowerUp[] powerUps;
-	 */
 	private Menu menu;
 	private Player player1, player2;
 	private int round;
