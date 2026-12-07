@@ -13,7 +13,6 @@ public class Pellet{
         this.column = column;
         this.row = row;
 		this.filled = filled;
-        visible = true;
         try {
             pellet = ImageIO.read(new File("pellet.png"));
         } catch (IOException e) {
