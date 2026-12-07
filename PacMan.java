@@ -297,7 +297,7 @@ public class PacMan {
 	}
 
 	public void createPelletFormation(){
-		//marker variable so i can easily see the map
+		//marker variable to can easily see the map
 		int x = 1;
 		int[] pelletMap = new int[256];
 		int formation = (int) (Math.random() * 4 + 1);

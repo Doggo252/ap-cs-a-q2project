@@ -5,14 +5,15 @@ import javax.imageio.ImageIO;
 
 public class Pellet{
     //instance variables
-    private int x, y;
-    private boolean filled;
+    private int column, row;
+    private boolean filled, visible;
     private BufferedImage pellet;
     //initialization constructor
-    public Pellet(int x, int y, boolean filled){
-        this.x = x;
-        this.y = y;
+    public Pellet(int column, int row, boolean filled){
+        this.column = column;
+        this.row = row;
 		this.filled = filled;
+        visible = true;
         try {
             pellet = ImageIO.read(new File("pellet.png"));
         } catch (IOException e) {
@@ -29,9 +30,25 @@ public class Pellet{
 
     //draw pellet
     public void drawPellet(Graphics g){
-        if (filled){
-			g.drawImage(pellet, (x-1)*50, (y-1)*50, null);
+        if (filled && visible){
+			g.drawImage(pellet, (column-1)*50, (row-1)*50, null);
 		}
+    }
+
+    public boolean getVisible(){
+        return visible;
+    }
+
+    public int getColumn(){
+        return column;
+    }
+
+    public int getRow(){
+        return row;
+    }
+
+    public void pelletEaten(){
+        visible = false;
     }
 
     //animate
@@ -51,4 +68,5 @@ public class Pellet{
 		}
 
 	}
+
 }
