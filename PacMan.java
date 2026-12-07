@@ -429,11 +429,9 @@ public class PacMan {
 					each.pelletEaten();
 					if (player == 1){
 						player1.addPelletCollected();
-						System.out.println("player 1 collected");
 					}
 					else if (player == 2){
 						player2.addPelletCollected();
-						System.out.println("player 2 collected");
 					}
 				}
 			}
