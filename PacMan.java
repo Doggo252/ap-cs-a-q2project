@@ -448,6 +448,12 @@ public class PacMan {
 	}
 
 	public void spawnFruit(){
-		
+		int column;
+		int row;
+		do {
+			column = (int) ((Math.random()) * 16 + 1);
+			row = (int) ((Math.random()) * 16 + 1);	
+		} while((environment[(row + 16) * column].getFilledTile() == false) && );
+		Fruit fruit = new Fruit(column, row);
 	}
 }
