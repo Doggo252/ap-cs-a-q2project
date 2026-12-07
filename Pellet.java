@@ -14,7 +14,7 @@ public class Pellet{
         this.row = row;
 		this.filled = filled;
         try {
-            pellet = ImageIO.read(new File("pellet.png"));
+            pellet = ImageIO.read(new File("images/pellet.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }

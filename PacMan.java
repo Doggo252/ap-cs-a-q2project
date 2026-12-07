@@ -29,7 +29,7 @@ public class PacMan {
 		createEnvironment();
 		createPelletFormation();
 		try {
-            gameMap = ImageIO.read(new File("maze.png"));
+            gameMap = ImageIO.read(new File("images/maze.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -106,6 +106,16 @@ public class PacMan {
 				if (fruitTimer.hasTimePassed(30)){
 					spawnFruit();
 					fruitTimer.start();
+				}
+
+				int numFilled = 0;
+				for (Pellet each : pellets){
+					if (each.getFilledPelletTile()){
+						numFilled += 1;
+					}
+				}
+				if (numFilled == 0){
+					createPelletFormation();
 				}
 
 				checkCollisionPellet(pellets);
