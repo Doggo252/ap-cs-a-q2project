@@ -106,6 +106,16 @@ public class Player{
         this.nextDirection = nextDirection;
     }
 
-    //public int getScore(){}
+    public int getScore(){
+        return score;
+    }
+
+    public void addScore(int amount){
+        score += amount;
+    }
+
+    public void addPelletCollected(){
+        pelletsCollected += 1;
+    }
 
 }

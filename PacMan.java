@@ -12,7 +12,6 @@ public class PacMan {
 	private Pellet[] pellets;
 	/*
 	 * private Ghost[] ghosts;
-	 * private Pellet[] pellets;
 	 * private PowerUp[] powerUps;
 	 */
 	private Menu menu;
@@ -106,13 +105,15 @@ public class PacMan {
 				}
 
 				moveTimer.start();
+
+				checkCollisionPellet(pellets, 1);
+				checkCollisionPellet(pellets, 2);
 			}
 		}
 	}
 
 	/*
 	 * public void checkCollisionGhost(Ghost[] ghosts){}
-	 * public void checkCollisionPellet(Pellet[] pellets){}
 	 * public void checkCollisionPowerUp(PowerUp[] powerUps){}
 	 * public void checkCollisionPlayer(Player player){}
 	 */
@@ -134,8 +135,8 @@ public class PacMan {
 	//draw map, player, background color, and players if the game is running, else draw the menu
 	public void drawGame(Graphics g, Graphics2D g2d) {
 		if (gameRunning) {
+			/* 
 			drawGameBackground(g, g2d);
-			/*
 			for (Environment each : environment) {
 				each.drawEnvironment(g);
 			}
@@ -403,5 +404,39 @@ public class PacMan {
 		}
 		row = 1;
 		column = 1;
+	}
+
+	public void checkCollisionPellet(Pellet[] pellets, int player){
+		//get current attributes of the player
+		int x, y;
+		if (player == 1){
+			x = player1.getPos()[0];
+			y = player1.getPos()[1];
+		}
+		else{
+			x = player2.getPos()[0];
+			y = player2.getPos()[1];
+		}
+
+		//calculate which grid the player is in
+		int playerGridX = (int) ((x+25)/50 + 1);
+		int playerGridY = (int) ((y+25)/50 + 1);
+		for (Pellet each : pellets){
+			int pelletGridX = each.getColumn();
+			int pelletGridY = each.getRow();
+			if (each.getFilledPelletTile()){
+				if ((playerGridX == pelletGridX) && (playerGridY == pelletGridY)){
+					each.pelletEaten();
+					if (player == 1){
+						player1.addPelletCollected();
+						System.out.println("player 1 collected");
+					}
+					else if (player == 2){
+						player2.addPelletCollected();
+						System.out.println("player 2 collected");
+					}
+				}
+			}
+		}
 	}
 }
