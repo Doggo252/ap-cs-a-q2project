@@ -6,7 +6,7 @@ import javax.imageio.ImageIO;
 public class Pellet{
     //instance variables
     private int column, row;
-    private boolean filled, visible;
+    private boolean filled;
     private BufferedImage pellet;
     //initialization constructor
     public Pellet(int column, int row, boolean filled){
@@ -22,21 +22,14 @@ public class Pellet{
     }
 
     public boolean getFilledPelletTile(){
-		if (filled){
-			return true;
-		}
-		return false;
+		return filled;
 	}
 
     //draw pellet
     public void drawPellet(Graphics g){
-        if (filled && visible){
+        if (filled){
 			g.drawImage(pellet, (column-1)*50, (row-1)*50, null);
 		}
-    }
-
-    public boolean getVisible(){
-        return visible;
     }
 
     public int getColumn(){
@@ -48,7 +41,7 @@ public class Pellet{
     }
 
     public void pelletEaten(){
-        visible = false;
+        filled = false;
     }
 
     //animate
