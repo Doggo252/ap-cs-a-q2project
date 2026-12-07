@@ -39,6 +39,7 @@ public class PacMan {
         }
 		animationTimer = new Stopwatch();
         moveTimer = new Stopwatch();
+		fruitTimer = new Stopwatch();
 
 	}
 
@@ -106,6 +107,11 @@ public class PacMan {
 
 				moveTimer.start();
 
+				if (fruitTimer.hasTimePassed(30)){
+					spawnFruit();
+					fruitTimer.start();
+				}
+
 				checkCollisionPellet(pellets);
 			}
 		}
@@ -122,6 +128,7 @@ public class PacMan {
 
 	public void startGame() {
 		System.out.println("Game Logic Started!");
+		fruitTimer.start();
 		gameRunning = true;
 	}
 
