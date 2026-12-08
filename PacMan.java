@@ -52,54 +52,67 @@ public class PacMan {
 	public void update(){
 		if (moveTimer.hasTimePassed(0.016)){
 			if (gameRunning){
-				int x1 = player1.getPos()[0];
-				int y1 = player1.getPos()[1];
-				String currentDirection1 = player1.getDirection();
-				String nextDirection1 = player1.getNextDirection();
-				int x2 = player2.getPos()[0];
-				int y2 = player2.getPos()[1];
-				String currentDirection2 = player2.getDirection();
-				String nextDirection2 = player2.getNextDirection();
+				int p1Steps = player1.getStepsThisTick();
+				for (int i = 0; i < p1Steps; i++){
+					int x1 = player1.getPos()[0];
+					int y1 = player1.getPos()[1];
+					String currentDirection1 = player1.getDirection();
+					String nextDirection1 = player1.getNextDirection();
 
-				//if the player can move in their buffed direction, change that to their current direction
-				if (allowMovement(1, nextDirection1)){
-					player1.setDirection(nextDirection1);
-				}
-				if (allowMovement(2, nextDirection2)){
-					player2.setDirection(nextDirection2);
-				}
-				//move the player in their current direction if they're allowed to
-				if (allowMovement(1, currentDirection1)){
-					player1.movePlayer();
-				}
-				if (allowMovement(2, currentDirection2)){
-					player2.movePlayer();
-				}
-				//off screen checks for each player
-				if (x1 == 0 && currentDirection1.equals("left")){
-					player1.setPos(750, y1);
-				}
-				if (x1 == 750 && currentDirection1.equals("right")){
-					player1.setPos(0, y1);
-				}
-				if (y1 == 0 && currentDirection1.equals("up")){
-					player1.setPos(x1, 750);
-				}
-				if (y1 == 750 && currentDirection1.equals("down")){
-					player1.setPos(x1, 0);
+					//if the player can move in their buffed direction, change that to their current direction
+					if (allowMovement(1, nextDirection1)){
+						player1.setDirection(nextDirection1);
+					}
+					currentDirection1 = player1.getDirection();
+					//move the player in their current direction if they're allowed to
+					if (allowMovement(1, currentDirection1)){
+						player1.movePlayer();
+					}
+
+					//off screen checks for each player
+					if (x1 == 0 && currentDirection1.equals("left")){
+						player1.setPos(750, y1);
+					}
+					if (x1 == 750 && currentDirection1.equals("right")){
+						player1.setPos(0, y1);
+					}
+					if (y1 == 0 && currentDirection1.equals("up")){
+						player1.setPos(x1, 750);
+					}
+					if (y1 == 750 && currentDirection1.equals("down")){
+						player1.setPos(x1, 0);
+					}
 				}
 
-				if (x2 == 0 && currentDirection2.equals("left")){
-					player2.setPos(750, y2);
-				}
-				if (x2 == 750 && currentDirection2.equals("right")){
-					player2.setPos(0, y2);
-				}
-				if (y2 == 0 && currentDirection2.equals("up")){
-					player2.setPos(x2, 750);
-				}
-				if (y2 == 750 && currentDirection2.equals("down")){
-					player2.setPos(x2, 0);
+				int p2Steps = player2.getStepsThisTick();
+				for (int i = 0; i < p2Steps; i++){
+					int x2 = player2.getPos()[0];
+					int y2 = player2.getPos()[1];
+					String currentDirection2 = player2.getDirection();
+					String nextDirection2 = player2.getNextDirection();
+
+					//if the player can move in their buffed direction, change that to their current direction
+					if (allowMovement(2, nextDirection2)){
+						player2.setDirection(nextDirection2);
+					}
+					currentDirection2 = player2.getDirection();
+					//move the player in their current direction if they're allowed to
+					if (allowMovement(2, currentDirection2)){
+						player2.movePlayer();
+					}
+					//off screen checks for each player
+					if (x2 == 0 && currentDirection2.equals("left")){
+						player2.setPos(750, y2);
+					}
+					if (x2 == 750 && currentDirection2.equals("right")){
+						player2.setPos(0, y2);
+					}
+					if (y2 == 0 && currentDirection2.equals("up")){
+						player2.setPos(x2, 750);
+					}
+					if (y2 == 750 && currentDirection2.equals("down")){
+						player2.setPos(x2, 0);
+					}
 				}
 
 				moveTimer.start();
@@ -120,6 +133,8 @@ public class PacMan {
 				}
 
 				checkCollisionPellet(pellets);
+				player1.checkBig();
+				player2.checkBig();
 				if (fruitActive){
 					checkCollisionFruit(fruit);
 				}
@@ -144,8 +159,15 @@ public class PacMan {
 
 	//draw the actual pacMan
 	public void drawPlayers(Graphics g, Graphics2D g2d) {
-		player1.drawPlayer(g, g2d);
-		player2.drawPlayer(g, g2d);
+		if (player1.isBig()){
+			player2.drawPlayer(g, g2d);
+			player1.drawPlayer(g, g2d);
+		}
+		else {
+			player1.drawPlayer(g, g2d);
+			player2.drawPlayer(g, g2d);
+		}
+		
 	}
 
 	//draw map, player, background color, and players if the game is running, else draw the menu
@@ -407,14 +429,36 @@ public class PacMan {
 				};
 			}
 		}
+
+		int filledCount = 0;
+
+		for (int i = 0; i < pelletMap.length; i++){
+			if (pelletMap[i] == 1){
+				filledCount++;
+			}
+		}
+
+		int bigPowerUpRandom = (int) (Math.random() * filledCount + 1);
+
+		filledCount = 0;
+
+		boolean big = false;
+
 		for (int i = 0; i < pelletMap.length; i++){
 			if (pelletMap[i] == 1){
 				pelletInTile = true;
+				filledCount++;
+				if (filledCount == bigPowerUpRandom){
+					big = true;
+				}
+				else{
+					big = false;
+				}
 			}
 			else{
 				pelletInTile = false;
 			}
-			pellets[i] = new Pellet(column, row, pelletInTile);
+			pellets[i] = new Pellet(column, row, pelletInTile, big);
 			if (column >= 16){
 				column = 0;
 				row++;
@@ -445,15 +489,22 @@ public class PacMan {
 				if ((playerGridX1 == pelletGridX) && (playerGridY1 == pelletGridY)){
 					each.pelletEaten();
 					player1.addPelletCollected();
+					if (each.isBig()){
+						player1.becomeBig();
+					}
 				}
 				if ((playerGridX2 == pelletGridX) && (playerGridY2 == pelletGridY)){
 					each.pelletEaten();
 					player2.addPelletCollected();
+					if (each.isBig()){
+						player2.becomeBig();
+					}
 				}
 			}
 		}
 	}
 
+	 
 	public void spawnFruit(){
 		int column;
 		int row;
@@ -480,17 +531,17 @@ public class PacMan {
 		int playerGridY1 = (int) ((y1+25)/50 + 1);
 		int playerGridX2 = (int) ((x2+25)/50 + 1);
 		int playerGridY2 = (int) ((y2+25)/50 + 1);
-			int fruitGridX = fruit.getColumn();
-			int fruitGridY = fruit.getRow();
-			if ((playerGridX1 == fruitGridX) && (playerGridY1 == fruitGridY)){
-				fruit.fruitEaten();
-				fruitActive = false;
-				player1.addFruitCollected();
-			}
-			if ((playerGridX2 == fruitGridX) && (playerGridY2 == fruitGridY)){
-				fruit.fruitEaten();
-				fruitActive = false;
-				player2.addFruitCollected();
-			}
-		}		
+		int fruitGridX = fruit.getColumn();
+		int fruitGridY = fruit.getRow();
+		if ((playerGridX1 == fruitGridX) && (playerGridY1 == fruitGridY)){
+			fruit.fruitEaten();
+			fruitActive = false;
+			player1.addFruitCollected();
+		}
+		if ((playerGridX2 == fruitGridX) && (playerGridY2 == fruitGridY)){
+			fruit.fruitEaten();
+			fruitActive = false;
+			player2.addFruitCollected();
+		}
+	}	
 }

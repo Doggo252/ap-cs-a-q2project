@@ -1,11 +1,12 @@
 import java.awt.*;
 
 public class Player{
-    private int x, y, diameter, moveSpeed, size, score, pelletsCollected, ghostsEaten, mouth, base;
-    private double startAngle, fillAngle;
-    private boolean poweredUp, opening;
+    private int x, y, diameter, size, score, pelletsCollected, ghostsEaten, mouth, base;
+    private double startAngle, fillAngle, moveSpeed, moveProgress;
+    private boolean poweredUp, opening, big;
     private Color color;
     private String direction, nextDirection;
+    private Stopwatch bigTimer;
 
     public Player(int x, int y, String color){
         if (color.equalsIgnoreCase("yellow")){
@@ -17,18 +18,27 @@ public class Player{
         this.x = x;
         this.y = y;
         diameter = 50;
-        moveSpeed = 2;
+        moveSpeed = 3;
+        moveProgress = 0;
         startAngle = 36;
         fillAngle = 288;
         opening = true;
         direction = "right";
         nextDirection = "right";
+        big = false;
+        bigTimer = new Stopwatch();
     }
 
     //draw the actual pacman
     public void drawPlayer(Graphics g, Graphics2D g2d){
         g2d.setColor(color);
-        g2d.fillArc(x, y, diameter, diameter, (int) startAngle, (int) fillAngle);
+        if (!big){
+            g2d.fillArc(x, y, diameter, diameter, (int) startAngle, (int) fillAngle);
+        }
+        else{
+            g2d.fillArc(x-25, y-25, diameter+50, diameter+50, (int) startAngle, (int) fillAngle);
+        }
+        
     }
 
     //run the idle animation
@@ -67,16 +77,16 @@ public class Player{
     //move the player
     public void movePlayer(){
         if (direction.equals("up")){
-            y -= moveSpeed;
+            y -= 1;
         }
         if (direction.equals("left")){
-            x -= moveSpeed;
+            x -= 1;
         }
         if (direction.equals("down")){
-            y += moveSpeed;
+            y += 1;
         }
         if (direction.equals("right")){
-            x += moveSpeed;
+            x += 1;
         }
         
     }
@@ -116,6 +126,33 @@ public class Player{
 
     public void addPelletCollected(){
         pelletsCollected += 1;
+    }
+
+    public void becomeBig(){
+        big = true;
+        moveSpeed = 3.5;
+        moveProgress = 0;
+        bigTimer.start();
+    }
+
+    public void checkBig(){
+        if (big){
+            if (bigTimer.hasTimePassed(10)){
+                big = false;
+                moveSpeed = 3;
+                moveProgress = 0;
+            }
+        }
+    }
+
+    public boolean isBig(){
+        return big;
+    }
+
+    public int getStepsThisTick(){
+        int thisTick = (int) (moveProgress += moveSpeed);
+        moveProgress -= thisTick;
+        return thisTick;
     }
 
     public void addFruitCollected(){
