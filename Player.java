@@ -1,9 +1,9 @@
 import java.awt.*;
 
 public class Player{
-    private int x, y, diameter, size, score, pelletsCollected, ghostsEaten, mouth, base;
+    private int x, y, diameter, score, pelletsCollected, ghostsEaten, mouth, base;
     private double startAngle, fillAngle, moveSpeed, moveProgress;
-    private boolean poweredUp, opening, big;
+    private boolean opening, big;
     private Color color;
     private String direction, nextDirection;
     private Stopwatch bigTimer;
@@ -25,6 +25,8 @@ public class Player{
         opening = true;
         direction = "right";
         nextDirection = "right";
+        pelletsCollected = 0;
+        ghostsEaten = 0;
         big = false;
         bigTimer = new Stopwatch();
     }
