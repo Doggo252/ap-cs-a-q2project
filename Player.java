@@ -3,7 +3,7 @@ import java.awt.*;
 public class Player{
     private int x, y, diameter, score, pelletsCollected, ghostsEaten, mouth, base;
     private double startAngle, fillAngle, moveSpeed, moveProgress;
-    private boolean opening, big;
+    private boolean opening, big, alive;
     private Color color;
     private String direction, nextDirection;
     private Stopwatch bigTimer;
@@ -29,18 +29,20 @@ public class Player{
         ghostsEaten = 0;
         big = false;
         bigTimer = new Stopwatch();
+        alive = true;
     }
 
     //draw the actual pacman
     public void drawPlayer(Graphics g, Graphics2D g2d){
         g2d.setColor(color);
-        if (!big){
-            g2d.fillArc(x, y, diameter, diameter, (int) startAngle, (int) fillAngle);
+        if (alive){
+            if (!big){
+                g2d.fillArc(x, y, diameter, diameter, (int) startAngle, (int) fillAngle);
+            }
+            else{
+                g2d.fillArc(x-25, y-25, diameter+50, diameter+50, (int) startAngle, (int) fillAngle);
+            }
         }
-        else{
-            g2d.fillArc(x-25, y-25, diameter+50, diameter+50, (int) startAngle, (int) fillAngle);
-        }
-        
     }
 
     //run the idle animation
@@ -159,6 +161,13 @@ public class Player{
 
     public void addFruitCollected(){
         addScore(1);
+    }
+
+    public void die(){
+        moveSpeed = 0;
+        x = -100;
+        y = -100;
+        alive = false;
     }
 
 }

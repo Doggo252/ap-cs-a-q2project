@@ -52,12 +52,21 @@ public class PacMan {
 	public void update(){
 		if (moveTimer.hasTimePassed(0.016)){
 			if (gameRunning){
+				int x1 = player1.getPos()[0];
+				int y1 = player1.getPos()[1];
+				String currentDirection1 = player1.getDirection();
+				String nextDirection1 = player1.getNextDirection();
+				int x2 = player2.getPos()[0];
+				int y2 = player2.getPos()[1];
+				String currentDirection2 = player2.getDirection();
+				String nextDirection2 = player2.getNextDirection();
 				int p1Steps = player1.getStepsThisTick();
+				int p2Steps = player2.getStepsThisTick();
 				for (int i = 0; i < p1Steps; i++){
-					int x1 = player1.getPos()[0];
-					int y1 = player1.getPos()[1];
-					String currentDirection1 = player1.getDirection();
-					String nextDirection1 = player1.getNextDirection();
+					x1 = player1.getPos()[0];
+					y1 = player1.getPos()[1];
+					currentDirection1 = player1.getDirection();
+					nextDirection1 = player1.getNextDirection();
 
 					//if the player can move in their buffed direction, change that to their current direction
 					if (allowMovement(1, nextDirection1)){
@@ -84,12 +93,11 @@ public class PacMan {
 					}
 				}
 
-				int p2Steps = player2.getStepsThisTick();
 				for (int i = 0; i < p2Steps; i++){
-					int x2 = player2.getPos()[0];
-					int y2 = player2.getPos()[1];
-					String currentDirection2 = player2.getDirection();
-					String nextDirection2 = player2.getNextDirection();
+					x2 = player2.getPos()[0];
+					y2 = player2.getPos()[1];
+					currentDirection2 = player2.getDirection();
+					nextDirection2 = player2.getNextDirection();
 
 					//if the player can move in their buffed direction, change that to their current direction
 					if (allowMovement(2, nextDirection2)){
@@ -133,6 +141,7 @@ public class PacMan {
 				}
 
 				checkCollisionPellet(pellets);
+				checkCollisionPlayers();
 				player1.checkBig();
 				player2.checkBig();
 				if (fruitActive){
@@ -142,10 +151,69 @@ public class PacMan {
 		}
 	}
 
+	public void checkCollisionPlayers(){
+		int x1center = player1.getPos()[0] + 25;
+		int y1center = player1.getPos()[1] + 25;
+		int x2center = player2.getPos()[0] + 25;
+		int y2center = player2.getPos()[1] + 25;
+		int radius1, radius2;
+
+		if (player1.isBig()){
+			radius1 = 50;
+		}
+		else{
+			radius1 = 25;
+		}
+
+		if (player2.isBig()){
+			radius2 = 50;
+		}
+		else{
+			radius2 = 25;
+		}
+
+		
+		int touchingDistance = (int) (Math.pow(radius1 + radius2, 2));
+		if (touchingDistance == 625){
+			touchingDistance = 500;
+		}
+		else {
+			touchingDistance -= 1000;
+		}
+
+		int distanceBetweenPlayers = (int) (Math.pow(x1center - x2center, 2)) + (int) (Math.pow(y1center - y2center, 2));
+		
+		if (distanceBetweenPlayers < touchingDistance){
+			if (player1.isBig()){
+				player2.die();
+			}
+			else if (player2.isBig()){
+				player1.die();
+			}
+			else{
+				if ((player1.getDirection().equals("right")) && (player2.getDirection().equals("left"))){
+					player1.setNextDirection("left");
+					player2.setNextDirection("right");
+				}
+				else if ((player1.getDirection().equals("left")) && (player2.getDirection().equals("right"))){
+					player1.setNextDirection("right");
+					player2.setNextDirection("left");
+				}
+				else if ((player1.getDirection().equals("up")) && (player2.getDirection().equals("down"))){
+					player1.setNextDirection("down");
+					player2.setNextDirection("up");
+				}
+				else if ((player1.getDirection().equals("down")) && (player2.getDirection().equals("up"))){
+					player1.setNextDirection("up");
+					player2.setNextDirection("down");
+				}
+			}
+		}
+	}
+
 	/*
 	 * public void checkCollisionGhost(Ghost[] ghosts){}
 	 * public void checkCollisionPowerUp(PowerUp[] powerUps){}
-	 * public void checkCollisionPlayer(Player player){}
 	 */
 
 	public void updateScore() {
