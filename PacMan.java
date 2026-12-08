@@ -537,11 +537,13 @@ public class PacMan {
 			fruit.fruitEaten();
 			fruitActive = false;
 			player1.addFruitCollected();
+			createPelletFormation();
 		}
 		if ((playerGridX2 == fruitGridX) && (playerGridY2 == fruitGridY)){
 			fruit.fruitEaten();
 			fruitActive = false;
 			player2.addFruitCollected();
+			createPelletFormation();
 		}
 	}	
 }
