@@ -12,8 +12,9 @@ public class PacMan {
 	private Pellet[] pellets;
 	private Menu menu;
 	private Player player1, player2;
+	private Fruit fruit;
 	private int round;
-	private boolean gameRunning;
+	private boolean gameRunning, fruitActive;
 	private BufferedImage gameMap;
 	private Stopwatch animationTimer, moveTimer, fruitTimer;
 
@@ -103,7 +104,7 @@ public class PacMan {
 
 				moveTimer.start();
 
-				if (fruitTimer.hasTimePassed(30)){
+				if (fruitTimer.hasTimePassed(12)){
 					spawnFruit();
 					fruitTimer.start();
 				}
@@ -119,6 +120,9 @@ public class PacMan {
 				}
 
 				checkCollisionPellet(pellets);
+				if (fruitActive){
+					checkCollisionFruit(fruit);
+				}
 			}
 		}
 	}
@@ -156,6 +160,9 @@ public class PacMan {
 			g.drawImage(gameMap, 0, 0, null);
 			for (Pellet each : pellets){
 				each.drawPellet(g);
+			}
+			if (fruitActive == true){
+				fruit.drawFruit(g);
 			}
 			drawPlayers(g, g2d);
 		} else {
@@ -453,7 +460,37 @@ public class PacMan {
 		do {
 			column = (int) ((Math.random()) * 16 + 1);
 			row = (int) ((Math.random()) * 16 + 1);	
-		} while((environment[(row + 16) * column].getFilledTile() == false) && );
-		Fruit fruit = new Fruit(column, row);
+		} while (environment[((row - 1) * 16) + (column - 1)].getFilledTile());
+		if (!fruitActive){
+			fruit = new Fruit(column, row);
+		}
+		fruitActive = true;
 	}
+
+	public void checkCollisionFruit(Fruit fruit){
+		//get current attributes of the player
+		int x1, y1, x2, y2;
+		x1 = player1.getPos()[0];
+		y1 = player1.getPos()[1];
+		x2 = player2.getPos()[0];
+		y2 = player2.getPos()[1];
+
+		//calculate which grid the player is in
+		int playerGridX1 = (int) ((x1+25)/50 + 1);
+		int playerGridY1 = (int) ((y1+25)/50 + 1);
+		int playerGridX2 = (int) ((x2+25)/50 + 1);
+		int playerGridY2 = (int) ((y2+25)/50 + 1);
+			int fruitGridX = fruit.getColumn();
+			int fruitGridY = fruit.getRow();
+			if ((playerGridX1 == fruitGridX) && (playerGridY1 == fruitGridY)){
+				fruit.fruitEaten();
+				fruitActive = false;
+				player1.addFruitCollected();
+			}
+			if ((playerGridX2 == fruitGridX) && (playerGridY2 == fruitGridY)){
+				fruit.fruitEaten();
+				fruitActive = false;
+				player2.addFruitCollected();
+			}
+		}		
 }

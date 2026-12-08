@@ -118,4 +118,8 @@ public class Player{
         pelletsCollected += 1;
     }
 
+    public void addFruitCollected(){
+        addScore(1);
+    }
+
 }
