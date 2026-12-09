@@ -20,11 +20,11 @@ public class PacMan {
 
 	// constructor
 	public PacMan(Screen screen) {
-		menu = new Menu(screen, this::startGame);
-		player1 = new Player(250, 100, "yellow");
-		player2 = new Player(500, 50, "blue");
+		player1 = new Player(50, 300, "yellow", "right");
+		player2 = new Player(700, 300, "blue", "left");
+		menu = new Menu(screen, this::startGame, player1, player2);
 		gameRunning = false;
-		round = 1;
+		round = 0;
 		environment = new Environment[256];
 		pellets = new Pellet[256];
 		createEnvironment();
@@ -47,6 +47,8 @@ public class PacMan {
 			player2.idleAnimation();
 			animationTimer.start();
 		}
+		player1.deadAnimation();
+		player2.deadAnimation();
 	}
 
 	public void update(){
@@ -141,11 +143,22 @@ public class PacMan {
 				}
 
 				checkCollisionPellet(pellets);
-				checkCollisionPlayers();
+				if (player1.isAlive() && player2.isAlive()){
+					checkCollisionPlayers();
+				}
 				player1.checkBig();
 				player2.checkBig();
 				if (fruitActive){
 					checkCollisionFruit(fruit);
+				}
+
+				if (player1.deadAnimationFinished()){
+					gameRunning = false;
+					menu.endScreen(1);
+				}
+				else if (player2.deadAnimationFinished()){
+					gameRunning = false;
+					menu.endScreen(2);
 				}
 			}
 		}
@@ -174,40 +187,53 @@ public class PacMan {
 
 		
 		int touchingDistance = (int) (Math.pow(radius1 + radius2, 2));
-		if (touchingDistance == 625){
-			touchingDistance = 500;
+		if (touchingDistance == 2500){
+			touchingDistance = 2000;
 		}
 		else {
-			touchingDistance -= 1000;
+			touchingDistance -= 1500;
 		}
 
 		int distanceBetweenPlayers = (int) (Math.pow(x1center - x2center, 2)) + (int) (Math.pow(y1center - y2center, 2));
 		
 		if (distanceBetweenPlayers < touchingDistance){
-			if (player1.isBig()){
+			if (player1.isBig() && player2.isBig()){
+				bouncePlayers();
+			}
+			else if (player1.isBig()){
 				player2.die();
+				player1.otherPlayerDied();
+				player1.addScore(4);
+				player1.addWin();
 			}
 			else if (player2.isBig()){
 				player1.die();
+				player2.otherPlayerDied();
+				player2.addScore(4);
+				player2.addWin();
 			}
 			else{
-				if ((player1.getDirection().equals("right")) && (player2.getDirection().equals("left"))){
-					player1.setNextDirection("left");
-					player2.setNextDirection("right");
-				}
-				else if ((player1.getDirection().equals("left")) && (player2.getDirection().equals("right"))){
-					player1.setNextDirection("right");
-					player2.setNextDirection("left");
-				}
-				else if ((player1.getDirection().equals("up")) && (player2.getDirection().equals("down"))){
-					player1.setNextDirection("down");
-					player2.setNextDirection("up");
-				}
-				else if ((player1.getDirection().equals("down")) && (player2.getDirection().equals("up"))){
-					player1.setNextDirection("up");
-					player2.setNextDirection("down");
-				}
+				bouncePlayers();
 			}
+		}
+	}
+
+	public void bouncePlayers(){
+		if ((player1.getDirection().equals("right")) && (player2.getDirection().equals("left"))){
+			player1.setNextDirection("left");
+			player2.setNextDirection("right");
+		}
+		else if ((player1.getDirection().equals("left")) && (player2.getDirection().equals("right"))){
+			player1.setNextDirection("right");
+			player2.setNextDirection("left");
+		}
+		else if ((player1.getDirection().equals("up")) && (player2.getDirection().equals("down"))){
+			player1.setNextDirection("down");
+			player2.setNextDirection("up");
+		}
+		else if ((player1.getDirection().equals("down")) && (player2.getDirection().equals("up"))){
+			player1.setNextDirection("up");
+			player2.setNextDirection("down");
 		}
 	}
 
@@ -223,6 +249,21 @@ public class PacMan {
 		System.out.println("Game Logic Started!");
 		fruitTimer.start();
 		gameRunning = true;
+		round++;
+		player1.restartGame();
+		player2.restartGame();
+		player1.setPos(50, 300);
+		player2.setPos(700, 300);
+		player1.setDirection("right");
+		player1.setNextDirection("right");
+		player2.setDirection("left");
+		player2.setNextDirection("left");
+		createEnvironment();
+		createPelletFormation();
+		fruitActive = false;
+		animationTimer.start();
+		moveTimer.start();
+		fruitTimer.start();
 	}
 
 	//draw the actual pacMan
@@ -289,27 +330,26 @@ public class PacMan {
 		int row = 1;
 		boolean tileFilled;
 
-		if (round == 1){
-			//create a map to loop through
-			map = new int[]{
-				x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x,    
-				x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x,    
-				x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x,    
-				x,x,x,x,x,0,0,0,0,0,0,x,x,x,x,x,    
-				0,0,0,0,0,0,x,0,x,x,0,0,0,0,0,0,    
-				x,x,0,x,x,0,x,0,x,x,0,x,x,0,x,x,    
-				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-				x,0,x,x,x,0,x,x,x,x,0,x,x,x,0,x,
-				x,0,x,x,x,0,x,x,x,x,0,x,x,x,0,x,
-				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-				x,x,0,x,x,0,x,x,0,x,0,x,x,0,x,x,
-				0,0,0,0,0,0,x,x,0,x,0,0,0,0,0,0,    
-				x,x,x,x,x,0,0,0,0,0,0,x,x,x,x,x,  
-				x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x, 
-				x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x, 
-				x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x, 
-			};
-		}
+		//create a map to loop through
+		map = new int[]{
+			x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x,    
+			x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x,    
+			x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x,    
+			x,x,x,x,x,0,0,0,0,0,0,x,x,x,x,x,    
+			0,0,0,0,0,0,x,0,x,x,0,0,0,0,0,0,    
+			x,x,0,x,x,0,x,0,x,x,0,x,x,0,x,x,    
+			0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+			x,0,x,x,x,0,x,x,x,x,0,x,x,x,0,x,
+			x,0,x,x,x,0,x,x,x,x,0,x,x,x,0,x,
+			0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+			x,x,0,x,x,0,x,x,0,x,0,x,x,0,x,x,
+			0,0,0,0,0,0,x,x,0,x,0,0,0,0,0,0,    
+			x,x,x,x,x,0,0,0,0,0,0,x,x,x,x,x,  
+			x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x, 
+			x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x, 
+			x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x, 
+		};
+		
 		
 		for (int i = 0; i < map.length; i++){
 			if (map[i] == 1){
@@ -415,87 +455,85 @@ public class PacMan {
 		int column = 1;
 		int row = 1;
 
-		if (round == 1){
-			if (formation == 1){
-				pelletMap = new int[]{
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,x,x,x,x,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,x,x,x,x,0,0,0,0,0,0, 
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 
-				};
-			}
-			else if (formation == 2){
-				pelletMap = new int[]{
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,   
-					0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
-					0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
-					0,x,x,x,x,x,0,0,0,0,x,x,x,x,x,0,
-					0,x,0,0,0,0,0,0,0,0,0,0,0,0,x,0, 
-					0,x,0,0,0,0,0,0,0,0,0,0,0,0,x,0,    
-					0,x,x,x,x,x,0,0,0,0,x,x,x,x,x,0,    
-					0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,
-					0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-				};
-			}
-			else if (formation == 3){
-				pelletMap = new int[]{
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,x,x,x,x,0,0,0,0,x,x,x,x,0,0,    
-					0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
-					0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,
-					0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
-					0,0,x,x,x,x,0,0,0,0,x,x,x,x,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,     
-				};
-			}
-			else{
-				pelletMap = new int[]{
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,   
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,x,x,x,x,x,0,0,0,0,x,x,x,x,x,0,
-					0,x,0,0,0,0,0,0,0,0,0,0,0,0,x,0, 
-					0,x,0,0,0,0,0,0,0,0,0,0,0,0,x,0,    
-					0,x,x,x,x,x,0,0,0,0,x,x,x,x,x,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
-					0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,     
-				};
-			}
+		if (formation == 1){
+			pelletMap = new int[]{
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,x,x,x,x,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,x,x,x,x,0,0,0,0,0,0, 
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 
+			};
+		}
+		else if (formation == 2){
+			pelletMap = new int[]{
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,   
+				0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
+				0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
+				0,x,x,x,x,x,0,0,0,0,x,x,x,x,x,0,
+				0,x,0,0,0,0,0,0,0,0,0,0,0,0,x,0, 
+				0,x,0,0,0,0,0,0,0,0,0,0,0,0,x,0,    
+				0,x,x,x,x,x,0,0,0,0,x,x,x,x,x,0,    
+				0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,
+				0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+			};
+		}
+		else if (formation == 3){
+			pelletMap = new int[]{
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,x,x,x,x,0,0,0,0,x,x,x,x,0,0,    
+				0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
+				0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,
+				0,0,0,0,0,x,0,0,0,0,x,0,0,0,0,0,    
+				0,0,x,x,x,x,0,0,0,0,x,x,x,x,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,     
+			};
+		}
+		else{
+			pelletMap = new int[]{
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,   
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,x,x,x,x,x,0,0,0,0,x,x,x,x,x,0,
+				0,x,0,0,0,0,0,0,0,0,0,0,0,0,x,0, 
+				0,x,0,0,0,0,0,0,0,0,0,0,0,0,x,0,    
+				0,x,x,x,x,x,0,0,0,0,x,x,x,x,x,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,    
+				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,     
+			};
 		}
 
 		int filledCount = 0;

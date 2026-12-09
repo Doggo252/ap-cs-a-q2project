@@ -3,40 +3,56 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.concurrent.ExecutionException;
-import java.io.File;
+import java.io.*;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 
 public class Menu implements ActionListener {
     // instance variables
-    private boolean state;
-    private String menu;
+    private String menu, stashedMenu, playerThatDied;
     private JButton playButton, helpButton, settingsButton;
-    private Color black, white, background, foreground, yellow;
+    private Color white, background, foreground, yellow, cyan;
     private Runnable startGame;
-    private Font pacManFontDefault, pacManFont, pacManBig, pacManMed, pacManSmall;
+    private Font pacManFontDefault, pacManFont, pacManBig, pacManMed, pacManSmall, pacManMediumBigger;
     private Screen screen;
+    private BufferedImage statsTable;
+    private Player player1, player2;
 
-    public Menu(Screen screen, Runnable startGame) {
-        black = new Color(0, 0, 0);
+    public Menu(Screen screen, Runnable startGame, Player player1, Player player2) {
         white = new Color(255, 255, 255);
         background = new Color(8, 8, 30);
         foreground = new Color(255, 214, 0);
         yellow = new Color(255, 214, 0);
+        cyan = new Color(5, 232, 252);
         this.startGame = startGame;
         this.screen = screen;
+        this.player1 = player1;
+        this.player2 = player2;
         menu = "default";
+        stashedMenu = "default";
 
-        //button font
+        //font
         try {
             pacManFontDefault = Font.createFont(Font.TRUETYPE_FONT, new File("PacManFont.ttf"));
         }
         catch(Exception e){
             pacManFontDefault = new Font("Monospaced", Font.BOLD, 18);
         }
+
+        //images
+        try {
+            statsTable = ImageIO.read(new File("images/statsTable.png"));
+        }
+        catch(Exception e){
+            e.printStackTrace();
+            statsTable = null;
+        }
         
         pacManFont = pacManFontDefault.deriveFont(16f);
         pacManBig = pacManFontDefault.deriveFont(80f);
         pacManMed = pacManFontDefault.deriveFont(24f);
         pacManSmall = pacManFontDefault.deriveFont(12f);
+        pacManMediumBigger = pacManFontDefault.deriveFont(50f);
 
         //play button
         playButton = new JButton("Play");
@@ -163,6 +179,90 @@ public class Menu implements ActionListener {
             writeText(g2d, 220, 556, "", pacManSmall, white);
             writeText(g2d, 220, 580, "Press esc to exit", pacManFont, yellow);
         }
+        else if (menu.equals("endscreen")){
+            writeText(g2d, 150, 250, "ROUND OVER", pacManMediumBigger, new Color(25, 35, 130));
+            writeText(g2d, 145, 245, "ROUND OVER", pacManMediumBigger, new Color(255, 70, 150));
+            writeText(g2d, 140, 240, "ROUND OVER", pacManMediumBigger, new Color(255, 214, 0));
+            writeText(g2d, 262, 300, playerThatDied + " got eaten", pacManFont, new Color(255, 70, 150));
+            writeText(g2d, 259, 297, playerThatDied + " got eaten", pacManFont, white);
+            drawRect(g, 110, 288, 120, 4, yellow);
+            drawRect(g, 570, 288, 120, 4, yellow);
+            playButton.setText("Play Again");
+            playButton.setLocation(150, 410);
+            playButton.setVisible(true);
+            helpButton.setVisible(true);
+            helpButton.setLocation(150, 510);
+            settingsButton.setVisible(true);
+            settingsButton.setLocation(150, 610);
+            g.drawImage(statsTable, 410, 410, null);
+
+            //P1 STATS
+            int p1Wins = player1.getWins();
+            int p1Score = player1.getScore();
+            int p1Pellets = player1.getPelletsCollected();
+            int p1Fruit = player1.getFruitsCollected();
+            if (Integer.toString(p1Score).length() == 1){
+                writeText(g2d, 614, 534, Integer.toString(p1Score), pacManFont, yellow);
+            }
+            else if (Integer.toString(p1Score).length() == 2){
+                writeText(g2d, 606, 534, Integer.toString(p1Score), pacManFont, yellow);
+            }
+            if (Integer.toString(p1Pellets).length() == 1){
+                writeText(g2d, 614, 574, Integer.toString(p1Pellets), pacManFont, yellow);
+            }
+            else if (Integer.toString(p1Pellets).length() == 2){
+                writeText(g2d, 606, 574, Integer.toString(p1Pellets), pacManFont, yellow);
+            }
+            else if (Integer.toString(p1Pellets).length() == 3){
+                writeText(g2d, 598, 574, Integer.toString(p1Pellets), pacManFont, yellow);
+            }
+            if (Integer.toString(p1Fruit).length() == 1){
+                writeText(g2d, 614, 614, Integer.toString(p1Fruit), pacManFont, yellow);
+            }
+            else if (Integer.toString(p1Fruit).length() == 2){
+                writeText(g2d, 606, 614, Integer.toString(p1Fruit), pacManFont, yellow);
+            }
+            if (Integer.toString(p1Wins).length() == 1){
+                writeText(g2d, 614, 654, Integer.toString(p1Wins), pacManFont, yellow);
+            }
+            else if (Integer.toString(p1Wins).length() == 2){
+                writeText(g2d, 606, 654, Integer.toString(p1Wins), pacManFont, yellow);
+            }
+
+            //P2 STATS
+            int p2Wins = player2.getWins();
+            int p2Score = player2.getScore();
+            int p2Pellets = player2.getPelletsCollected();
+            int p2Fruit = player2.getFruitsCollected();
+            if (Integer.toString(p2Score).length() == 1){
+                writeText(g2d, 699, 534, Integer.toString(p2Score), pacManFont, cyan);
+            }
+            else if (Integer.toString(p2Score).length() == 2){
+                writeText(g2d, 691, 534, Integer.toString(p2Score), pacManFont, cyan);
+            }
+            if (Integer.toString(p2Pellets).length() == 1){
+                writeText(g2d, 699, 574, Integer.toString(p2Pellets), pacManFont, cyan);
+            }
+            else if (Integer.toString(p2Pellets).length() == 2){
+                writeText(g2d, 691, 574, Integer.toString(p2Pellets), pacManFont, cyan);
+            }
+            else if (Integer.toString(p2Pellets).length() == 3){
+                writeText(g2d, 683, 574, Integer.toString(p2Pellets), pacManFont, cyan);
+            }
+            if (Integer.toString(p2Fruit).length() == 1){
+                writeText(g2d, 699, 614, Integer.toString(p2Fruit), pacManFont, cyan);
+            }
+            else if (Integer.toString(p1Fruit).length() == 2){
+                writeText(g2d, 691, 614, Integer.toString(p2Fruit), pacManFont, cyan);
+            }
+            if (Integer.toString(p2Wins).length() == 1){
+                writeText(g2d, 699, 654, Integer.toString(p2Wins), pacManFont, cyan);
+            }
+            else if (Integer.toString(p2Wins).length() == 2){
+                writeText(g2d, 691, 654, Integer.toString(p2Wins), pacManFont, cyan);
+            }
+            
+        }
         else{
             System.out.println("ERROR OCCURRED.");
         }
@@ -179,11 +279,13 @@ public class Menu implements ActionListener {
             screen.repaint();
         }
         if (e.getSource() == helpButton) {
+            stashedMenu = menu;
             System.out.println("Help Button Pressed");
             menu = "help";
             screen.repaint();
         }
         if (e.getSource() == settingsButton) {
+            stashedMenu = menu;
             System.out.println("Settings Button Pressed");
             menu = "settings";
             screen.repaint();
@@ -192,7 +294,17 @@ public class Menu implements ActionListener {
 
     public void closeMenus(){
         //set the menu back to default when the close button is pressed
-        menu = "default";
+        menu = stashedMenu;
+    }
+
+    public void endScreen(int playerThatDied){
+        menu = "endscreen";
+        if (playerThatDied == 1){
+            this.playerThatDied = "Player 1";
+        }
+        else{
+            this.playerThatDied = "Player 2";
+        }
     }
 
 
