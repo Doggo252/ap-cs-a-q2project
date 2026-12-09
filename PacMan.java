@@ -22,7 +22,7 @@ public class PacMan {
 	public PacMan(Screen screen) {
 		player1 = new Player(50, 300, "yellow", "right");
 		player2 = new Player(700, 300, "blue", "left");
-		menu = new Menu(screen, this::startGame, player1, player2);
+		menu = new Menu(screen, this::startRound, player1, player2);
 		gameRunning = false;
 		round = 0;
 		environment = new Environment[256];
@@ -152,7 +152,11 @@ public class PacMan {
 					checkCollisionFruit(fruit);
 				}
 
-				if (player1.deadAnimationFinished()){
+				if (((player1.deadAnimationFinished()) || (player2.deadAnimationFinished())) && ((player2.getScore() >= 25) || (player1.getScore() >= 25))){
+					gameRunning = false;
+					menu.gameOver();
+				}
+				else if (player1.deadAnimationFinished()){
 					gameRunning = false;
 					menu.endScreen(1);
 				}
@@ -245,8 +249,8 @@ public class PacMan {
 	public void updateScore() {
 	}
 
-	public void startGame() {
-		System.out.println("Game Logic Started!");
+	public void startRound() {
+		System.out.println("Round " + round + " started");
 		fruitTimer.start();
 		gameRunning = true;
 		round++;
@@ -264,6 +268,10 @@ public class PacMan {
 		animationTimer.start();
 		moveTimer.start();
 		fruitTimer.start();
+	}
+
+	public void restartGame(){
+
 	}
 
 	//draw the actual pacMan
