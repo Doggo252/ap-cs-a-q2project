@@ -272,7 +272,7 @@ public class Player{
         return deadAnimationFinished;
     }
 
-    //restart game (round)
+    //restart game (ro)
     public void restartGame(){
         moveSpeed = 3;
         alive = true;

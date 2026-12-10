@@ -44,21 +44,4 @@ public class Ghost{
 		int ghostGridY = (int) ((y+25)/50 + 1);
     }
 
-    //animate
-    public void animate(){
-		while(true){
-			//wait for .01 second
-			try {
-			    Thread.sleep(10);
-			} catch(InterruptedException ex) {
-			    Thread.currentThread().interrupt();
-			}
-			
-			// Add move methods here
-			
-			//repaint the graphics drawn
-			//repaint();
-		}
-        
-	}
 }

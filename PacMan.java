@@ -212,7 +212,7 @@ public class PacMan {
 		}
 	}
 
-	public void checkCollisionPlayers(){
+	private void checkCollisionPlayers(){
 		//find the radius and center of players
 		int x1center = player1.getPos()[0] + 25;
 		int y1center = player1.getPos()[1] + 25;
@@ -322,7 +322,7 @@ public class PacMan {
 
 
 	//draw the players (if they are big draw them bigger)
-	public void drawPlayers(Graphics g, Graphics2D g2d) {
+	private void drawPlayers(Graphics g, Graphics2D g2d) {
 		if (player1.isBig()){
 			player2.drawPlayer(g, g2d);
 			player1.drawPlayer(g, g2d);
@@ -361,7 +361,7 @@ public class PacMan {
 	}
 
 
-	public void createEnvironment() {
+	private void createEnvironment() {
 		int x = 1;
 		int[] map = new int[256];
 		int column = 1;
@@ -409,7 +409,7 @@ public class PacMan {
 	}
 
 	//movement and buggered movement
-	public boolean allowMovement(int player, String direction){
+	private boolean allowMovement(int player, String direction){
 		//get current attributes of the player
 		int x, y;
 		String currentDirection;
@@ -487,7 +487,7 @@ public class PacMan {
 	}
 
 	//draw pellets (4 random formations)
-	public void createPelletFormation(){
+	private void createPelletFormation(){
 		int x = 1;
 		int[] pelletMap = new int[256];
 		int formation = (int) (Math.random() * 4 + 1);
@@ -616,7 +616,7 @@ public class PacMan {
 	}
 
 	//pellet collision
-	public void checkCollisionPellet(Pellet[] pellets){
+	private void checkCollisionPellet(Pellet[] pellets){
 		//get current attributes of the player
 		int x1, y1, x2, y2;
 		x1 = player1.getPos()[0];
@@ -653,7 +653,7 @@ public class PacMan {
 
 	
 	//spawns a fruit in a random place
-	public void spawnFruit(){
+	private void spawnFruit(){
 		int column;
 		int row;
 		do {
@@ -667,7 +667,7 @@ public class PacMan {
 	}
 
 	//fruit collision
-	public void checkCollisionFruit(Fruit fruit){
+	private void checkCollisionFruit(Fruit fruit){
 		//get current attributes of the player
 		int x1, y1, x2, y2;
 		x1 = player1.getPos()[0];
