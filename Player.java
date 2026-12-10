@@ -158,7 +158,7 @@ public class Player{
         }
 
         if (big){
-            if (bigTimer.hasTimePassed(10)){
+            if (bigTimer.hasTimePassed(bigTime)){
                 big = false;
                 if (moveSpeed != 0){
                     moveSpeed = 3;
