@@ -71,8 +71,6 @@ public class Screen extends JPanel implements KeyListener {
         if (e.getKeyCode() == 57){ //debug key
             pacMan.debugKey();
         }
-
-        repaint();
     }
 
     //move the pacman always (so game feels smooth), and animate the mouth on the animation interval

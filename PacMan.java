@@ -265,10 +265,10 @@ public class PacMan {
 	}
 
 	public void startRound() {
-		System.out.println("Round " + round + " started");
 		fruitTimer.start();
 		gameRunning = true;
 		round++;
+		System.out.println("Round " + round + " started");
 		player1.restartGame();
 		player2.restartGame();
 		player1.setPos(50, 300);
@@ -677,22 +677,29 @@ public class PacMan {
 	}	
 
 	public void debugKey(){
-    if (gameRunning){
-        // End the current round
-        gameRunning = false;
-		if (player1.getScore() >= 25 || player2.getScore() >= 25){
-			menu.gameOver();
+		if (gameRunning){
+			// End the current round
+			gameRunning = false;
+			// Add 3 points to each player
+			player1.addScore(3);
+			player2.addScore(3);
+			if (player1.getScore() >= 25 || player2.getScore() >= 25){
+				menu.gameOver();
+				round = 0;
+			}
+			else{
+				menu.endScreen(3);
+			}
 		}
 		else{
-			menu.endScreen(1);
+			// Hide buttons and start the next round
+			menu.debugMenu();
+			if (player1.getScore() >= 25 || player2.getScore() >= 25){
+				player1.resetStats();
+				player2.resetStats();
+				round = 0;
+			}
+			startRound();
 		}
-    }
-    else{
-        // Add 3 points to each player
-        player1.addScore(3);
-        // Hide buttons and start the next round
-        menu.debugMenu();
-        startRound();
-    }
 	}
 }

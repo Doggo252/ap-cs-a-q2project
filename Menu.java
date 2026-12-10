@@ -99,8 +99,8 @@ public class Menu implements ActionListener {
         //background
         drawRect(g, 0, 0, 800, 800, background);
         //dots
-        for (int x = 25; x<=775; x+= 40){
-            for (int y = 25; y<=775; y+=40){
+        for (int x = 37; x<=775; x+= 40){
+            for (int y = 37; y<=775; y+=40){
                 drawOval(g, x, y, 5, 5, new Color(32, 32, 78));
             }
         }
@@ -128,19 +128,19 @@ public class Menu implements ActionListener {
             playButton.setVisible(false);
             helpButton.setVisible(false);
             settingsButton.setVisible(false);
-            writeText(g2d, 220, 244, "HELP MENU", pacManMed, white);
+            writeText(g2d, 294, 244, "HELP MENU", pacManMed, white);
             writeText(g2d, 220, 268, "Pac-Man Battle Royale is a ", pacManSmall, white);
             writeText(g2d, 220, 284, "multiplayer (vs.) game between", pacManSmall, white);
-            writeText(g2d, 218, 300, "two players.", pacManSmall, white);
+            writeText(g2d, 220, 300, "two players.", pacManSmall, white);
             writeText(g2d, 220, 316, "", pacManSmall, white);
             writeText(g2d, 220, 332, "Point Structure:", pacManSmall, white);
             writeText(g2d, 230, 348, "Survive till the end of the", pacManSmall, white);
-            writeText(g2d, 229, 364, "round: +3 points", pacManSmall, white);
+            writeText(g2d, 230, 364, "round: +3 points", pacManSmall, white);
             writeText(g2d, 230, 380, "Eat your opponent: +1 bonus", pacManSmall, white);
             writeText(g2d, 230, 396, "point, 4 total for winning", pacManSmall, white);
             writeText(g2d, 230, 412, "Eat a ghost: +1 point", pacManSmall, white);
             writeText(g2d, 230, 428, "Eat a fruit: +1 point", pacManSmall, white);
-            writeText(g2d, 227, 444, "The first player to reach 25", pacManSmall, white);
+            writeText(g2d, 228, 444, "The first player to reach 25", pacManSmall, white);
             writeText(g2d, 230, 460, "points wins!", pacManSmall, white);
             writeText(g2d, 220, 476, "", pacManSmall, white);
             writeText(g2d, 220, 492, "", pacManSmall, white);
@@ -148,7 +148,7 @@ public class Menu implements ActionListener {
             writeText(g2d, 220, 524, "", pacManSmall, white);
             writeText(g2d, 220, 540, "", pacManSmall, white);
             writeText(g2d, 220, 556, "", pacManSmall, white);
-            writeText(g2d, 220, 580, "Press esc to exit", pacManFont, yellow);
+            writeText(g2d, 265, 580, "Press esc to exit", pacManFont, yellow);
         }
         else if (menu.equals("settings")){
             //panel
@@ -157,19 +157,19 @@ public class Menu implements ActionListener {
             playButton.setVisible(false);
             helpButton.setVisible(false);
             settingsButton.setVisible(false);
-            writeText(g2d, 220, 244, "SETTINGS MENU", pacManMed, white);
+            writeText(g2d, 246, 244, "SETTINGS MENU", pacManMed, white);
             writeText(g2d, 220, 268, "Pac-Man Battle Royale is a ", pacManSmall, white);
             writeText(g2d, 220, 284, "multiplayer (vs.) game between", pacManSmall, white);
-            writeText(g2d, 218, 300, "two players.", pacManSmall, white);
+            writeText(g2d, 220, 300, "two players.", pacManSmall, white);
             writeText(g2d, 220, 316, "", pacManSmall, white);
             writeText(g2d, 220, 332, "Controls:", pacManSmall, white);
             writeText(g2d, 230, 348, "WASD (Player 1)", pacManSmall, white);
-            writeText(g2d, 229, 364, "Arrow Keys (Player 2)", pacManSmall, white);
+            writeText(g2d, 230, 364, "Arrow Keys (Player 2)", pacManSmall, white);
             writeText(g2d, 230, 380, "", pacManSmall, white);
             writeText(g2d, 230, 396, "", pacManSmall, white);
             writeText(g2d, 230, 412, "", pacManSmall, white);
             writeText(g2d, 230, 428, "", pacManSmall, white);
-            writeText(g2d, 227, 444, "", pacManSmall, white);
+            writeText(g2d, 230, 444, "", pacManSmall, white);
             writeText(g2d, 230, 460, "", pacManSmall, white);
             writeText(g2d, 220, 476, "", pacManSmall, white);
             writeText(g2d, 220, 492, "", pacManSmall, white);
@@ -177,51 +177,66 @@ public class Menu implements ActionListener {
             writeText(g2d, 220, 524, "", pacManSmall, white);
             writeText(g2d, 220, 540, "", pacManSmall, white);
             writeText(g2d, 220, 556, "", pacManSmall, white);
-            writeText(g2d, 220, 580, "Press esc to exit", pacManFont, yellow);
+            writeText(g2d, 265, 580, "Press esc to exit", pacManFont, yellow);
         }
         else if (menu.equals("endscreen")){
-            writeText(g2d, 150, 250, "ROUND OVER", pacManMediumBigger, new Color(25, 35, 130));
-            writeText(g2d, 145, 245, "ROUND OVER", pacManMediumBigger, new Color(255, 70, 150));
-            writeText(g2d, 140, 240, "ROUND OVER", pacManMediumBigger, new Color(255, 214, 0));
-            writeText(g2d, 262, 300, playerThatDied + " got eaten", pacManFont, new Color(255, 70, 150));
-            writeText(g2d, 259, 297, playerThatDied + " got eaten", pacManFont, white);
+            writeText(g2d, 158, 250, "ROUND OVER", pacManMediumBigger, new Color(25, 35, 130));
+            writeText(g2d, 153, 245, "ROUND OVER", pacManMediumBigger, new Color(255, 70, 150));
+            writeText(g2d, 148, 240, "ROUND OVER", pacManMediumBigger, new Color(255, 214, 0));
+            writeText(g2d, 259, 300, playerThatDied, pacManFont, new Color(255, 70, 150));
+            writeText(g2d, 256, 297, playerThatDied, pacManFont, white);
             drawRect(g, 110, 288, 120, 4, yellow);
             drawRect(g, 570, 288, 120, 4, yellow);
             playButton.setText("Next Round");
-            playButton.setLocation(150, 410);
+            playButton.setLocation(100, 410);
             playButton.setVisible(true);
             helpButton.setVisible(true);
-            helpButton.setLocation(150, 510);
+            helpButton.setLocation(100, 510);
             settingsButton.setVisible(true);
-            settingsButton.setLocation(150, 610);
+            settingsButton.setLocation(100, 610);
             drawStats(g, g2d);
 
         }
         else if (menu.equals("gameover")){
-            writeText(g2d, 150, 250, "GAME OVER", pacManMediumBigger, new Color(25, 35, 130));
-            writeText(g2d, 145, 245, "GAME OVER", pacManMediumBigger, new Color(255, 70, 150));
-            writeText(g2d, 140, 240, "GAME OVER", pacManMediumBigger, new Color(255, 214, 0));
-            if (player1.getScore() >= 25){
-                writeText(g2d, 262, 300, "Player 1 WINS!", pacManFont, new Color(255, 70, 150));
-                writeText(g2d, 259, 297, "Player 1 WINS!", pacManFont, white);
+            writeText(g2d, 183, 250, "GAME OVER", pacManMediumBigger, new Color(25, 35, 130));
+            writeText(g2d, 178, 245, "GAME OVER", pacManMediumBigger, new Color(255, 70, 150));
+            writeText(g2d, 173, 240, "GAME OVER", pacManMediumBigger, new Color(255, 214, 0));
+            if (player1.getScore() >= 25 && player2.getScore() >= 25){
+                if (player1.getScore() == player2.getScore()){
+                    writeText(g2d, 301, 300, "Players tied!", pacManFont, new Color(255, 70, 150));
+                    writeText(g2d, 298, 297, "Players tied!", pacManFont, white);
+                }
+                else if (player1.getScore() > player2.getScore()){
+                    writeText(g2d, 293, 300, "Player 1 WINS!", pacManFont, new Color(255, 70, 150));
+                    writeText(g2d, 290, 297, "Player 1 WINS!", pacManFont, white);
+                }
+                else if (player2.getScore() > player1.getScore()){
+                    writeText(g2d, 293, 300, "Player 2 WINS!", pacManFont, new Color(255, 70, 150));
+                    writeText(g2d, 290, 297, "Player 2 WINS!", pacManFont, white);
+                }
+                
+            }
+            else if (player1.getScore() >= 25){
+                writeText(g2d, 293, 300, "Player 1 WINS!", pacManFont, new Color(255, 70, 150));
+                writeText(g2d, 290, 297, "Player 1 WINS!", pacManFont, white);
             }
             else if (player2.getScore() >= 25){
-                writeText(g2d, 262, 300, "Player 2 WINS!", pacManFont, new Color(255, 70, 150));
-                writeText(g2d, 259, 297, "Player 2 WINS!", pacManFont, white);
+                writeText(g2d, 293, 300, "Player 2 WINS!", pacManFont, new Color(255, 70, 150));
+                writeText(g2d, 290, 297, "Player 2 WINS!", pacManFont, white);
             }
             else{
-                writeText(g2d, 262, 300, "How did we get here", pacManFont, new Color(255, 70, 150));
-                writeText(g2d, 259, 297, "How did we get here", pacManFont, white);
+                writeText(g2d, 251, 300, "How did we get here", pacManFont, new Color(255, 70, 150));
+                writeText(g2d, 248, 297, "How did we get here", pacManFont, white);
             }
             drawRect(g, 110, 288, 120, 4, yellow);
             drawRect(g, 570, 288, 120, 4, yellow);
             playButton.setText("Play Again");
-            playButton.setLocation(150, 410);
+            playButton.setLocation(100, 410);
             playButton.setVisible(true);
             helpButton.setVisible(true);
-            helpButton.setLocation(150, 510);
+            helpButton.setLocation(100, 510);
             settingsButton.setVisible(true);
-            settingsButton.setLocation(150, 610);
+            settingsButton.setLocation(100, 610);
             drawStats(g, g2d);
         }
         else{
@@ -230,38 +245,38 @@ public class Menu implements ActionListener {
     }
 
     private void drawStats(Graphics g, Graphics2D g2d){
-        g.drawImage(statsTable, 410, 410, null);
+        g.drawImage(statsTable, 360, 410, null);
         //P1 STATS
         int p1Wins = player1.getWins();
         int p1Score = player1.getScore();
         int p1Pellets = player1.getPelletsCollected();
         int p1Fruit = player1.getFruitsCollected();
         if (Integer.toString(p1Score).length() == 1){
-            writeText(g2d, 614, 534, Integer.toString(p1Score), pacManFont, yellow);
+            writeText(g2d, 564, 534, Integer.toString(p1Score), pacManFont, yellow);
         }
         else if (Integer.toString(p1Score).length() == 2){
-            writeText(g2d, 606, 534, Integer.toString(p1Score), pacManFont, yellow);
+            writeText(g2d, 556, 534, Integer.toString(p1Score), pacManFont, yellow);
         }
         if (Integer.toString(p1Pellets).length() == 1){
-            writeText(g2d, 614, 574, Integer.toString(p1Pellets), pacManFont, yellow);
+            writeText(g2d, 564, 574, Integer.toString(p1Pellets), pacManFont, yellow);
         }
         else if (Integer.toString(p1Pellets).length() == 2){
-            writeText(g2d, 606, 574, Integer.toString(p1Pellets), pacManFont, yellow);
+            writeText(g2d, 556, 574, Integer.toString(p1Pellets), pacManFont, yellow);
         }
         else if (Integer.toString(p1Pellets).length() == 3){
-            writeText(g2d, 598, 574, Integer.toString(p1Pellets), pacManFont, yellow);
+            writeText(g2d, 548, 574, Integer.toString(p1Pellets), pacManFont, yellow);
         }
         if (Integer.toString(p1Fruit).length() == 1){
-            writeText(g2d, 614, 614, Integer.toString(p1Fruit), pacManFont, yellow);
+            writeText(g2d, 564, 614, Integer.toString(p1Fruit), pacManFont, yellow);
         }
         else if (Integer.toString(p1Fruit).length() == 2){
-            writeText(g2d, 606, 614, Integer.toString(p1Fruit), pacManFont, yellow);
+            writeText(g2d, 556, 614, Integer.toString(p1Fruit), pacManFont, yellow);
         }
         if (Integer.toString(p1Wins).length() == 1){
-            writeText(g2d, 614, 654, Integer.toString(p1Wins), pacManFont, yellow);
+            writeText(g2d, 564, 654, Integer.toString(p1Wins), pacManFont, yellow);
         }
         else if (Integer.toString(p1Wins).length() == 2){
-            writeText(g2d, 606, 654, Integer.toString(p1Wins), pacManFont, yellow);
+            writeText(g2d, 556, 654, Integer.toString(p1Wins), pacManFont, yellow);
         }
 
         //P2 STATS
@@ -270,31 +285,31 @@ public class Menu implements ActionListener {
         int p2Pellets = player2.getPelletsCollected();
         int p2Fruit = player2.getFruitsCollected();
         if (Integer.toString(p2Score).length() == 1){
-            writeText(g2d, 699, 534, Integer.toString(p2Score), pacManFont, cyan);
+            writeText(g2d, 649, 534, Integer.toString(p2Score), pacManFont, cyan);
         }
         else if (Integer.toString(p2Score).length() == 2){
-            writeText(g2d, 691, 534, Integer.toString(p2Score), pacManFont, cyan);
+            writeText(g2d, 641, 534, Integer.toString(p2Score), pacManFont, cyan);
         }
         if (Integer.toString(p2Pellets).length() == 1){
-            writeText(g2d, 699, 574, Integer.toString(p2Pellets), pacManFont, cyan);
+            writeText(g2d, 649, 574, Integer.toString(p2Pellets), pacManFont, cyan);
         }
         else if (Integer.toString(p2Pellets).length() == 2){
-            writeText(g2d, 691, 574, Integer.toString(p2Pellets), pacManFont, cyan);
+            writeText(g2d, 641, 574, Integer.toString(p2Pellets), pacManFont, cyan);
         }
         else if (Integer.toString(p2Pellets).length() == 3){
-            writeText(g2d, 683, 574, Integer.toString(p2Pellets), pacManFont, cyan);
+            writeText(g2d, 633, 574, Integer.toString(p2Pellets), pacManFont, cyan);
         }
         if (Integer.toString(p2Fruit).length() == 1){
-            writeText(g2d, 699, 614, Integer.toString(p2Fruit), pacManFont, cyan);
+            writeText(g2d, 649, 614, Integer.toString(p2Fruit), pacManFont, cyan);
         }
         else if (Integer.toString(p2Fruit).length() == 2){
-            writeText(g2d, 691, 614, Integer.toString(p2Fruit), pacManFont, cyan);
+            writeText(g2d, 641, 614, Integer.toString(p2Fruit), pacManFont, cyan);
         }
         if (Integer.toString(p2Wins).length() == 1){
-            writeText(g2d, 699, 654, Integer.toString(p2Wins), pacManFont, cyan);
+            writeText(g2d, 649, 654, Integer.toString(p2Wins), pacManFont, cyan);
         }
         else if (Integer.toString(p2Wins).length() == 2){
-            writeText(g2d, 691, 654, Integer.toString(p2Wins), pacManFont, cyan);
+            writeText(g2d, 641, 654, Integer.toString(p2Wins), pacManFont, cyan);
         }
     }
 
@@ -310,19 +325,16 @@ public class Menu implements ActionListener {
             playButton.setVisible(false);
             helpButton.setVisible(false);
             settingsButton.setVisible(false);
-            screen.repaint();
         }
         if (e.getSource() == helpButton) {
             stashedMenu = menu;
             System.out.println("Help Button Pressed");
             menu = "help";
-            screen.repaint();
         }
         if (e.getSource() == settingsButton) {
             stashedMenu = menu;
             System.out.println("Settings Button Pressed");
             menu = "settings";
-            screen.repaint();
         }
     }
 
@@ -340,11 +352,15 @@ public class Menu implements ActionListener {
     public void endScreen(int playerThatDied){
         menu = "endscreen";
         if (playerThatDied == 1){
-            this.playerThatDied = "Player 1";
+            this.playerThatDied = "Player 1 got eaten";
+        }
+        else if (playerThatDied == 2){
+            this.playerThatDied = "Player 2 got eaten";
         }
         else{
-            this.playerThatDied = "Player 2";
+            this.playerThatDied = "Debug key pressed.";
         }
+
     }
 
     public void gameOver(){
@@ -353,11 +369,10 @@ public class Menu implements ActionListener {
 
     //for debug key
     public void debugMenu(){
-    playButton.setVisible(false);
-    helpButton.setVisible(false);
-    settingsButton.setVisible(false);
-    screen.repaint();
-}
+        playButton.setVisible(false);
+        helpButton.setVisible(false);
+        settingsButton.setVisible(false);
+    }
 
 
 
