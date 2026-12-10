@@ -12,6 +12,7 @@ public class PacMan {
 	private Pellet[] pellets;
 	private Menu menu;
 	private Player player1, player2;
+	private Ghost blinky, pinky, inky, clyde;	
 	private Fruit fruit;
 	private int round;
 	private boolean gameRunning, fruitActive;
@@ -22,6 +23,10 @@ public class PacMan {
 	public PacMan(Screen screen) {
 		player1 = new Player(50, 300, "yellow", "right");
 		player2 = new Player(700, 300, "blue", "left");
+		blinky = new Ghost(400, 400, "red");
+		pinky = new Ghost(400, 400, "pink");
+		inky = new Ghost(400, 400, "cyan");
+		clyde = new Ghost(400, 400, "orange");
 		menu = new Menu(screen, this::startRound, player1, player2);
 		gameRunning = false;
 		round = 0;
@@ -64,6 +69,7 @@ public class PacMan {
 				String nextDirection2 = player2.getNextDirection();
 				int p1Steps = player1.getStepsThisTick();
 				int p2Steps = player2.getStepsThisTick();
+				int fruitSpawnTime;
 				for (int i = 0; i < p1Steps; i++){
 					x1 = player1.getPos()[0];
 					y1 = player1.getPos()[1];
@@ -127,9 +133,16 @@ public class PacMan {
 
 				moveTimer.start();
 
-				if (fruitTimer.hasTimePassed(12)){
-					spawnFruit();
-					fruitTimer.start();
+				//change fruit time based on the round
+				fruitSpawnTime = 12 - (round - 1);
+				//make sure it doesn't go below 4
+				if (fruitSpawnTime < 4){
+    				fruitSpawnTime = 4;
+				}
+
+				if (fruitTimer.hasTimePassed(fruitSpawnTime)){
+    				spawnFruit();
+    			fruitTimer.start();
 				}
 
 				int numFilled = 0;
@@ -146,8 +159,9 @@ public class PacMan {
 				if (player1.isAlive() && player2.isAlive()){
 					checkCollisionPlayers();
 				}
-				player1.checkBig();
-				player2.checkBig();
+				player1.checkBig(round);
+				player2.checkBig(round);
+				
 				if (fruitActive){
 					checkCollisionFruit(fruit);
 				}
@@ -155,6 +169,7 @@ public class PacMan {
 				if (((player1.deadAnimationFinished()) || (player2.deadAnimationFinished())) && ((player2.getScore() >= 25) || (player1.getScore() >= 25))){
 					gameRunning = false;
 					menu.gameOver();
+					round = 0;
 				}
 				else if (player1.deadAnimationFinished()){
 					gameRunning = false;
@@ -660,4 +675,24 @@ public class PacMan {
 			createPelletFormation();
 		}
 	}	
+
+	public void debugKey(){
+    if (gameRunning){
+        // End the current round
+        gameRunning = false;
+		if (player1.getScore() >= 25 || player2.getScore() >= 25){
+			menu.gameOver();
+		}
+		else{
+			menu.endScreen(1);
+		}
+    }
+    else{
+        // Add 3 points to each player
+        player1.addScore(3);
+        // Hide buttons and start the next round
+        menu.debugMenu();
+        startRound();
+    }
+	}
 }

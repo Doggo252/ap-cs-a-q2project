@@ -149,7 +149,14 @@ public class Player{
         bigTimer.start();
     }
 
-    public void checkBig(){
+    public void checkBig(int round){
+        //change the big time based off of the round
+        int bigTime = 10 - (round - 1);
+        //make sure it doesn't drop below 3
+        if (bigTime < 3){
+            bigTime = 3;
+        }
+
         if (big){
             if (bigTimer.hasTimePassed(10)){
                 big = false;
@@ -269,6 +276,14 @@ public class Player{
         else{
             this.color = new Color(5, 232, 252, opacity);
         }
+    }
+
+    public void resetStats(){
+        score = 0;
+        pelletsCollected = 0;
+        fruitsCollected = 0;
+        ghostsEaten = 0;
+        wins = 0;
     }
 
 }

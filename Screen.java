@@ -68,6 +68,9 @@ public class Screen extends JPanel implements KeyListener {
         if (e.getKeyCode() == 39){ //right arrow (right, player 2)
             pacMan.movePlayer("right", 2);
         }
+        if (e.getKeyCode() == 57){ //debug key
+            pacMan.debugKey();
+        }
 
         repaint();
     }

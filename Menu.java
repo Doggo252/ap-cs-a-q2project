@@ -302,6 +302,10 @@ public class Menu implements ActionListener {
         // Check to see if the button was pushed
         if (e.getSource() == playButton) {
             System.out.println("Play Button Pressed");
+            if (menu.equalsIgnoreCase("gameover")){
+                player1.resetStats();
+                player2.resetStats();
+            }
             startRound.run();
             playButton.setVisible(false);
             helpButton.setVisible(false);
@@ -346,6 +350,14 @@ public class Menu implements ActionListener {
     public void gameOver(){
         menu = "gameover";
     }
+
+    //for debug key
+    public void debugMenu(){
+    playButton.setVisible(false);
+    helpButton.setVisible(false);
+    settingsButton.setVisible(false);
+    screen.repaint();
+}
 
 
 
