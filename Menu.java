@@ -95,6 +95,7 @@ public class Menu implements ActionListener {
         settingsButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); //change the cursor to a grab cursor when hovering over the button
     }
 
+    //draw menu based on state
     public void drawMenu(Graphics g, Graphics2D g2d) {
         //background
         drawRect(g, 0, 0, 800, 800, background);
@@ -244,6 +245,7 @@ public class Menu implements ActionListener {
         }
     }
 
+    //draw the stats table
     private void drawStats(Graphics g, Graphics2D g2d){
         g.drawImage(statsTable, 360, 410, null);
         //P1 STATS
@@ -313,6 +315,7 @@ public class Menu implements ActionListener {
         }
     }
 
+    //button presses
     public void actionPerformed(ActionEvent e) {
         // Check to see if the button was pushed
         if (e.getSource() == playButton) {
@@ -338,6 +341,7 @@ public class Menu implements ActionListener {
         }
     }
 
+    //close menus if in a button menu
     public void closeMenus(){
         if (menu.equals("help")){
             //set the menu back to default when the close button is pressed
@@ -349,6 +353,7 @@ public class Menu implements ActionListener {
         }
     }
 
+    //switch menu state based on passed in which player won
     public void endScreen(int playerThatDied){
         menu = "endscreen";
         if (playerThatDied == 1){
@@ -363,6 +368,7 @@ public class Menu implements ActionListener {
 
     }
 
+    //set menu to gameover
     public void gameOver(){
         menu = "gameover";
     }
@@ -376,8 +382,10 @@ public class Menu implements ActionListener {
 
 
 
-    //GRAPHICS HELPERS
-    // draw an oval given coordinates, dimensions, and color
+    //[GRAPHICS HELPERS]
+
+    
+    //draw an oval given coordinates, dimensions, and color
 	private void drawOval(Graphics g, int x, int y, int width, int height, Color color) {
 		g.setColor(color); // set color
 		g.fillOval(x, y, width, height); // draw the oval

@@ -126,6 +126,7 @@ public class Player{
         this.nextDirection = nextDirection;
     }
 
+    //score adder and getter
     public int getScore(){
         return score;
     }
@@ -134,6 +135,7 @@ public class Player{
         score += amount;
     }
 
+    //pellet adder and getter
     public int getPelletsCollected(){
         return pelletsCollected;
     }
@@ -142,6 +144,7 @@ public class Player{
         pelletsCollected += 1;
     }
 
+    //make the pacman big
     public void becomeBig(){
         big = true;
         moveSpeed = 3.5;
@@ -149,6 +152,7 @@ public class Player{
         bigTimer.start();
     }
 
+    //check if player is still supposed to be big
     public void checkBig(int round){
         //change the big time based off of the round
         int bigTime = 10 - (round - 1);
@@ -168,16 +172,19 @@ public class Player{
         }
     }
 
+    //return if player is big
     public boolean isBig(){
         return big;
     }
 
+    //movement steps/tick
     public int getStepsThisTick(){
         int thisTick = (int) (moveProgress += moveSpeed);
         moveProgress -= thisTick;
         return thisTick;
     }
 
+    //fruit adder and getter
     public void addFruitCollected(){
         addScore(1);
         fruitsCollected++;
@@ -187,6 +194,7 @@ public class Player{
         return fruitsCollected;
     }
 
+    //win adder and getter
     public void addWin(){
         wins++;
     }
@@ -195,6 +203,7 @@ public class Player{
         return wins;
     }
 
+    //kill player method
     public void die(){
         if (alive){
             moveSpeed = 0;
@@ -206,10 +215,12 @@ public class Player{
         }
     }
 
+    //kill player when the other player dies
     public void otherPlayerDied(){
         moveSpeed = 0;
     }
 
+    //dead animation
     public void deadAnimation(){
         if (!alive){
             if (deadAnimation.hasTimePassed(0.05)){
@@ -251,14 +262,17 @@ public class Player{
         }
     }
 
+    //return if player is alive
     public boolean isAlive(){
         return alive;
     }
 
+    //return if dead animation finished to move to menu
     public boolean deadAnimationFinished(){
         return deadAnimationFinished;
     }
 
+    //restart game (ro)
     public void restartGame(){
         moveSpeed = 3;
         alive = true;
@@ -278,6 +292,7 @@ public class Player{
         }
     }
 
+    //reset stats on game over
     public void resetStats(){
         score = 0;
         pelletsCollected = 0;

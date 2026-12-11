@@ -7,38 +7,48 @@ import javax.imageio.ImageIO;
 
 
 public class PacMan {
-	// instance variables
+	//custom classes
 	private Environment[] environment;
 	private Pellet[] pellets;
 	private Menu menu;
 	private Player player1, player2;
 	private Ghost blinky, pinky, inky, clyde;	
 	private Fruit fruit;
+	private Stopwatch animationTimer, moveTimer, fruitTimer;
+	private BufferedImage gameMap;
+	//primitives
 	private int round;
 	private boolean gameRunning, fruitActive;
-	private BufferedImage gameMap;
-	private Stopwatch animationTimer, moveTimer, fruitTimer;
-
-	// constructor
+	
+	
+	//constructor
 	public PacMan(Screen screen) {
+		//start the players facing each other
 		player1 = new Player(50, 300, "yellow", "right");
 		player2 = new Player(700, 300, "blue", "left");
+		//create ghosts
 		blinky = new Ghost(400, 400, "red");
 		pinky = new Ghost(400, 400, "pink");
 		inky = new Ghost(400, 400, "cyan");
 		clyde = new Ghost(400, 400, "orange");
+		//create the menu, pass startRound for menu to start game, players for statistics
 		menu = new Menu(screen, this::startRound, player1, player2);
+		//start with game not running
 		gameRunning = false;
+		//round 0 (increments when game starts)
 		round = 0;
+		//environment and pellets
 		environment = new Environment[256];
 		pellets = new Pellet[256];
 		createEnvironment();
 		createPelletFormation();
+		//load the fancy game map image
 		try {
             gameMap = ImageIO.read(new File("images/maze.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
+		//animation, move, and fruit timers
 		animationTimer = new Stopwatch();
         moveTimer = new Stopwatch();
 		fruitTimer = new Stopwatch();
@@ -46,19 +56,26 @@ public class PacMan {
 	}
 
 	public void animate() {
+		//open close mouth animation
 		if (animationTimer.hasTimePassed(0.05)){
-			//open close mouth animation
 			player1.idleAnimation();
 			player2.idleAnimation();
 			animationTimer.start();
 		}
+
+		//dying away animation
 		player1.deadAnimation();
 		player2.deadAnimation();
 	}
 
 	public void update(){
+		//updates every move tick
 		if (moveTimer.hasTimePassed(0.016)){
+			//updates only while game is running
 			if (gameRunning){
+
+				//[START MOVE LOGIC]
+
 				int x1 = player1.getPos()[0];
 				int y1 = player1.getPos()[1];
 				String currentDirection1 = player1.getDirection();
@@ -133,6 +150,8 @@ public class PacMan {
 
 				moveTimer.start();
 
+				//[END MOVE LOGIC]
+				
 				//change fruit time based on the round
 				fruitSpawnTime = 12 - (round - 1);
 				//make sure it doesn't go below 4
@@ -140,11 +159,18 @@ public class PacMan {
     				fruitSpawnTime = 4;
 				}
 
+				//spawn fruit based on timer
 				if (fruitTimer.hasTimePassed(fruitSpawnTime)){
     				spawnFruit();
-    			fruitTimer.start();
+    				fruitTimer.start();
 				}
 
+				//fruit-player collision
+				if (fruitActive){
+					checkCollisionFruit(fruit);
+				}
+
+				//redraw pellets when all are eaten
 				int numFilled = 0;
 				for (Pellet each : pellets){
 					if (each.getFilledPelletTile()){
@@ -155,17 +181,20 @@ public class PacMan {
 					createPelletFormation();
 				}
 
+				//check player-pellet collision
 				checkCollisionPellet(pellets);
+
+				//check player-player collision
 				if (player1.isAlive() && player2.isAlive()){
 					checkCollisionPlayers();
 				}
+
+				//check if players are big, time is based on which round we are in
 				player1.checkBig(round);
 				player2.checkBig(round);
 				
-				if (fruitActive){
-					checkCollisionFruit(fruit);
-				}
-
+				
+				//dead animation game updates
 				if (((player1.deadAnimationFinished()) || (player2.deadAnimationFinished())) && ((player2.getScore() >= 25) || (player1.getScore() >= 25))){
 					gameRunning = false;
 					menu.gameOver();
@@ -183,13 +212,15 @@ public class PacMan {
 		}
 	}
 
-	public void checkCollisionPlayers(){
+	private void checkCollisionPlayers(){
+		//find the radius and center of players
 		int x1center = player1.getPos()[0] + 25;
 		int y1center = player1.getPos()[1] + 25;
 		int x2center = player2.getPos()[0] + 25;
 		int y2center = player2.getPos()[1] + 25;
 		int radius1, radius2;
 
+		//set radius based on if player is big
 		if (player1.isBig()){
 			radius1 = 50;
 		}
@@ -204,7 +235,7 @@ public class PacMan {
 			radius2 = 25;
 		}
 
-		
+		//calculate the distance at which players would be touching with some slack
 		int touchingDistance = (int) (Math.pow(radius1 + radius2, 2));
 		if (touchingDistance == 2500){
 			touchingDistance = 2000;
@@ -213,8 +244,10 @@ public class PacMan {
 			touchingDistance -= 1500;
 		}
 
+		//calculate the current distance between players
 		int distanceBetweenPlayers = (int) (Math.pow(x1center - x2center, 2)) + (int) (Math.pow(y1center - y2center, 2));
 		
+		//apply correct collision logic based on player sizes
 		if (distanceBetweenPlayers < touchingDistance){
 			if (player1.isBig() && player2.isBig()){
 				bouncePlayers();
@@ -237,7 +270,8 @@ public class PacMan {
 		}
 	}
 
-	public void bouncePlayers(){
+	//makes players face opposite directions if they touch each other
+	private void bouncePlayers(){
 		if ((player1.getDirection().equals("right")) && (player2.getDirection().equals("left"))){
 			player1.setNextDirection("left");
 			player2.setNextDirection("right");
@@ -256,19 +290,17 @@ public class PacMan {
 		}
 	}
 
-	/*
-	 * public void checkCollisionGhost(Ghost[] ghosts){}
-	 * public void checkCollisionPowerUp(PowerUp[] powerUps){}
-	 */
+	//public void checkCollisionGhost(Ghost[] ghosts){}
 
-	public void updateScore() {
-	}
-
+	//reset all the variables and directions and timers for starting a new round
 	public void startRound() {
+		//animation/move/fruit timers
+		animationTimer.start();
+		moveTimer.start();
 		fruitTimer.start();
-		gameRunning = true;
-		round++;
-		System.out.println("Round " + round + " started");
+		fruitActive = false;
+		
+		//player positions and directions
 		player1.restartGame();
 		player2.restartGame();
 		player1.setPos(50, 300);
@@ -277,20 +309,20 @@ public class PacMan {
 		player1.setNextDirection("right");
 		player2.setDirection("left");
 		player2.setNextDirection("left");
+
+		//environment and pellets
 		createEnvironment();
 		createPelletFormation();
-		fruitActive = false;
-		animationTimer.start();
-		moveTimer.start();
-		fruitTimer.start();
+		
+		//game running and rounds
+		gameRunning = true;
+		round++;
+		System.out.println("Round " + round + " started");
 	}
 
-	public void restartGame(){
 
-	}
-
-	//draw the actual pacMan
-	public void drawPlayers(Graphics g, Graphics2D g2d) {
+	//draw the players (if they are big draw them bigger)
+	private void drawPlayers(Graphics g, Graphics2D g2d) {
 		if (player1.isBig()){
 			player2.drawPlayer(g, g2d);
 			player1.drawPlayer(g, g2d);
@@ -302,51 +334,34 @@ public class PacMan {
 		
 	}
 
-	//draw map, player, background color, and players if the game is running, else draw the menu
+	//draw the game
 	public void drawGame(Graphics g, Graphics2D g2d) {
 		if (gameRunning) {
-			/* 
-			drawGameBackground(g, g2d);
-			for (Environment each : environment) {
-				each.drawEnvironment(g);
-			}
-			*/
+			//draw game map
 			g.drawImage(gameMap, 0, 0, null);
+			//draw pellets
 			for (Pellet each : pellets){
 				each.drawPellet(g);
 			}
+			//draw fruits
 			if (fruitActive == true){
 				fruit.drawFruit(g);
 			}
+			//draw players on top
 			drawPlayers(g, g2d);
 		} else {
+			//draw menu if game not running
 			menu.drawMenu(g, g2d);
 		}
 	}
 
-	public void drawGameBackground(Graphics g, Graphics2D g2d) {
-		//background
-		g.setColor(new Color(8, 8, 30));
-		g.fillRect(0, 0, 800, 800);
-		//dots
-		for (int x = 25; x <= 775; x += 40) {
-			for (int y = 25; y <= 775; y += 40) {
-				g.setColor(new Color(32, 32, 78));
-				g.fillOval(x, y, 5, 5);
-			}
-		}
-	}
-
+	//called when escape key is pressed
 	public void closeMenus() {
 		menu.closeMenus();
 	}
 
-	public boolean isGameRunning() {
-		return gameRunning;
-	}
 
-	public void createEnvironment() {
-		//a variable so i can easily see which tiles are filled on the map
+	private void createEnvironment() {
 		int x = 1;
 		int[] map = new int[256];
 		int column = 1;
@@ -373,7 +388,7 @@ public class PacMan {
 			x,x,x,x,x,0,x,x,x,x,0,x,x,x,x,x, 
 		};
 		
-		
+		//create environment objects based on the amp
 		for (int i = 0; i < map.length; i++){
 			if (map[i] == 1){
 				tileFilled = true;
@@ -392,7 +407,9 @@ public class PacMan {
 		column = 1;
 		
 	}
-	public boolean allowMovement(int player, String direction){
+
+	//movement and buggered movement
+	private boolean allowMovement(int player, String direction){
 		//get current attributes of the player
 		int x, y;
 		String currentDirection;
@@ -469,8 +486,8 @@ public class PacMan {
 		}
 	}
 
-	public void createPelletFormation(){
-		//marker variable to can easily see the map
+	//draw pellets (4 random formations)
+	private void createPelletFormation(){
 		int x = 1;
 		int[] pelletMap = new int[256];
 		int formation = (int) (Math.random() * 4 + 1);
@@ -559,6 +576,7 @@ public class PacMan {
 			};
 		}
 
+		//find a random pellet to replace with a big 
 		int filledCount = 0;
 
 		for (int i = 0; i < pelletMap.length; i++){
@@ -568,11 +586,10 @@ public class PacMan {
 		}
 
 		int bigPowerUpRandom = (int) (Math.random() * filledCount + 1);
-
 		filledCount = 0;
-
 		boolean big = false;
 
+		//draw pellets
 		for (int i = 0; i < pelletMap.length; i++){
 			if (pelletMap[i] == 1){
 				pelletInTile = true;
@@ -598,7 +615,8 @@ public class PacMan {
 		column = 1;
 	}
 
-	public void checkCollisionPellet(Pellet[] pellets){
+	//pellet collision
+	private void checkCollisionPellet(Pellet[] pellets){
 		//get current attributes of the player
 		int x1, y1, x2, y2;
 		x1 = player1.getPos()[0];
@@ -633,8 +651,9 @@ public class PacMan {
 		}
 	}
 
-	 
-	public void spawnFruit(){
+	
+	//spawns a fruit in a random place
+	private void spawnFruit(){
 		int column;
 		int row;
 		do {
@@ -647,7 +666,8 @@ public class PacMan {
 		fruitActive = true;
 	}
 
-	public void checkCollisionFruit(Fruit fruit){
+	//fruit collision
+	private void checkCollisionFruit(Fruit fruit){
 		//get current attributes of the player
 		int x1, y1, x2, y2;
 		x1 = player1.getPos()[0];
@@ -676,6 +696,7 @@ public class PacMan {
 		}
 	}	
 
+	//9 key
 	public void debugKey(){
 		if (gameRunning){
 			// End the current round
