@@ -149,6 +149,8 @@ public class PacMan {
 				}
 
 				moveTimer.start();
+				
+				updateGhosts();
 
 				//[END MOVE LOGIC]
 				
@@ -310,6 +312,16 @@ public class PacMan {
 		player2.setDirection("left");
 		player2.setNextDirection("left");
 
+		//reset ghost positions and directions
+		blinky.setPos(300, 300);
+		pinky.setPos(350, 300);
+		inky.setPos(400, 300);
+		clyde.setPos(450, 300);
+		blinky.setDirection("left");
+		pinky.setDirection("up");
+		inky.setDirection("right");
+		clyde.setDirection("down");
+
 		//environment and pellets
 		createEnvironment();
 		createPelletFormation();
@@ -349,6 +361,11 @@ public class PacMan {
 			}
 			//draw players on top
 			drawPlayers(g, g2d);
+			//draw the ghosts
+			blinky.drawGhost(g);
+			pinky.drawGhost(g);
+			inky.drawGhost(g);
+			clyde.drawGhost(g);
 		} else {
 			//draw menu if game not running
 			menu.drawMenu(g, g2d);
@@ -695,6 +712,99 @@ public class PacMan {
 			createPelletFormation();
 		}
 	}	
+
+	private void updateGhosts(){
+    int[] player1Pos = player1.getPos();
+    int[] player2Pos = player2.getPos();
+
+    //update each ghost
+    Ghost[] ghosts = {blinky, pinky, inky, clyde};
+
+		for (Ghost ghost : ghosts){
+			//only choose a new direction when lined up with a tile
+			if (ghost.getX() % 50 == 0 && ghost.getY() % 50 == 0){
+				ghost.pathfind(player1Pos, player2Pos, player1.getDirection(), player2.getDirection());
+
+				String horizontal = ghost.getCloserPlayerHorizontalDirection();
+				String vertical = ghost.getCloserPlayerVerticalDirection();
+
+				//try moving horizontally toward the closer player
+				if (!horizontal.equals("same") && allowGhostMovement(ghost, horizontal)){
+					ghost.setDirection(horizontal);
+				}
+				//otherwise try moving vertically toward the closer player
+				else if (!vertical.equals("same") && allowGhostMovement(ghost, vertical)){
+					ghost.setDirection(vertical);
+				}
+				//if neither direction works, find another open direction
+				else {
+					int random = (int) (Math.random() * 4);
+
+					for (int i = 0; i < 4; i++) {
+						if (random == 0 && allowGhostMovement(ghost, "up")) {
+							ghost.setDirection("up");
+							break;
+						}
+						else if (random == 1 && allowGhostMovement(ghost, "down")) {
+							ghost.setDirection("down");
+							break;
+						}
+						else if (random == 2 && allowGhostMovement(ghost, "left")) {
+							ghost.setDirection("left");
+							break;
+						}
+						else if (random == 3 && allowGhostMovement(ghost, "right")) {
+							ghost.setDirection("right");
+							break;
+						}
+
+						random++;
+
+						if (random == 4) {
+							random = 0;
+						}
+					}
+				}
+        	}
+			//move the ghost
+			if (allowGhostMovement(ghost, ghost.getDirection())){
+				ghost.moveGhost();
+			}
+    	}
+	}
+
+	private boolean allowGhostMovement(Ghost ghost, String direction){
+		//convert coordinates into grid
+		int ghostGridX = ghost.getX() / 50 + 1;
+		int ghostGridY = ghost.getY() / 50 + 1;
+		//check the tile in the direction the ghost wants to move
+		if (direction.equals("left")){
+			//if the ghost is between tiles it can keep moving
+			if (ghost.getX() % 50 != 0) return true;
+			ghostGridX--;
+		}
+		else if (direction.equals("right")){
+			//if the ghost is between tiles it can keep moving
+			if (ghost.getX() % 50 != 0) return true;
+			ghostGridX++;
+		}
+		else if (direction.equals("up")){
+			//if the ghost is between tiles it can keep moving
+			if (ghost.getY() % 50 != 0) return true;
+			ghostGridY--;
+		}
+		else if (direction.equals("down")){
+			//if the ghost is between tiles it can keep moving
+			if (ghost.getY() % 50 != 0) return true;
+			ghostGridY++;
+		}
+		//make sure it stays in the map
+		if (ghostGridX < 1 || ghostGridY < 1 || ghostGridX > 16 || ghostGridY > 16){
+			return false;
+		}
+		//check whether its a wall
+		return !environment[((ghostGridY - 1) * 16) + (ghostGridX - 1)].getFilledTile();
+	}
 
 	//9 key
 	public void debugKey(){

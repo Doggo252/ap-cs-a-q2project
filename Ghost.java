@@ -7,7 +7,8 @@ import javax.imageio.ImageIO;
 public class Ghost{
     //instance variables
     private int x, y, closerPlayer;
-    private String color, direction, closerPlayerHorizontalDirection, closerPlayerVerticalDirection;
+    private String color, closerPlayerHorizontalDirection, closerPlayerVerticalDirection;
+    private String direction = "left";
     private BufferedImage blinky, inky, pinky, clyde;
     //initialization constructor
     public Ghost(int x, int y, String color){
@@ -40,58 +41,111 @@ public class Ghost{
         }
     }
     //pathfind depending on the ghost behavior
-    public void pathfind(int[] player1Pos, int[] player2Pos){
-        int x1, y1, x2, y2;
-		x1 = player1Pos[0];
-		y1 = player1Pos[1];
-		x2 = player2Pos[0];
-		y2 = player2Pos[1];
-        //determine the grid position of the player
-        int playerGridX1 = (int) ((x1+25)/50 + 1);
-		int playerGridY1 = (int) ((y1+25)/50 + 1);
-		int playerGridX2 = (int) ((x2+25)/50 + 1);
-		int playerGridY2 = (int) ((y2+25)/50 + 1);
-        //determine the grid position of the ghost
-		int ghostGridX = (int) ((x+25)/50 + 1);
-		int ghostGridY = (int) ((y+25)/50 + 1);
+    public void pathfind(int[] player1Pos, int[] player2Pos, String player1Direction, String player2Direction){
+        int playerGridX1 = (player1Pos[0] + 25) / 50 + 1;
+        int playerGridY1 = (player1Pos[1] + 25) / 50 + 1;
+        int playerGridX2 = (player2Pos[0] + 25) / 50 + 1;
+        int playerGridY2 = (player2Pos[1] + 25) / 50 + 1;
 
-        //find which player is closer
-        if ((Math.sqrt(Math.pow((playerGridX1 - ghostGridX), 2) + Math.pow((playerGridY1 - ghostGridY), 2))) < (Math.sqrt(Math.pow((playerGridX2 - ghostGridX), 2) + Math.pow((playerGridY2 - ghostGridY), 2)))){
+        int ghostGridX = x / 50 + 1;
+        int ghostGridY = y / 50 + 1;
+
+        double distance1 = Math.sqrt(Math.pow(playerGridX1 - ghostGridX, 2) + Math.pow(playerGridY1 - ghostGridY, 2));
+
+        double distance2 = Math.sqrt(Math.pow(playerGridX2 - ghostGridX, 2) + Math.pow(playerGridY2 - ghostGridY, 2));
+
+        if (distance1 < distance2){
             closerPlayer = 1;
         }
-        else if ((Math.sqrt(Math.pow((playerGridX1 - ghostGridX), 2) + Math.pow((playerGridY1 - ghostGridY), 2))) > (Math.sqrt(Math.pow((playerGridX2 - ghostGridX), 2) + Math.pow((playerGridY2 - ghostGridY), 2)))){
+        else if (distance2 < distance1){
             closerPlayer = 2;
         }
         else{
-            closerPlayer = (int) (Math.random() * 2 + 1);
+            closerPlayer = (int) (Math.random() * 2) + 1;
         }
 
-        //find which direction the closer player is
-        if (closerPlayer == 1){
-            if (playerGridX1 < ghostGridX){
-                closerPlayerHorizontalDirection = "left";
-            }
-            else if (playerGridX1 > ghostGridX){
-                closerPlayerHorizontalDirection = "right";
+        int targetX;
+        int targetY;
+
+        if (closerPlayer == 1) {
+            targetX = playerGridX1;
+            targetY = playerGridY1;
+        }
+        else {
+            targetX = playerGridX2;
+            targetY = playerGridY2;
+        }
+
+        //blinky: directly chases the closest player
+        if (color.equalsIgnoreCase("red")){
+            // Uses the closest player's position
+        }
+
+        //pinky: targets a position ahead of the closest player
+        else if (color.equalsIgnoreCase("pink")){
+            String playerDirection;
+
+            if (closerPlayer == 1){
+                playerDirection = player1Direction;
             }
             else{
-                closerPlayerHorizontalDirection = "same";
+                playerDirection = player2Direction;
             }
-            if (playerGridY1 < ghostGridY){
-                closerPlayerVerticalDirection = "up";
+
+            if (playerDirection.equals("up")){
+                targetY -= 4;
             }
-            else if (playerGridY1 > ghostGridY){
-                closerPlayerVerticalDirection = "down";
+            else if (playerDirection.equals("down")){
+                targetY += 4;
             }
-            else{
-                closerPlayerVerticalDirection = "same";
+            else if (playerDirection.equals("left")){
+                targetX -= 4;
+            }
+            else if (playerDirection.equals("right")){
+                targetX += 4;
             }
         }
-        else if (closerPlayer == 2){
 
+        //inky: randomly switches between targeting either player
+        else if (color.equalsIgnoreCase("cyan")){
+            if (Math.random() < 0.5){
+                targetX = playerGridX1;
+                targetY = playerGridY1;
+            }
+            else{
+                targetX = playerGridX2;
+                targetY = playerGridY2;
+            }
+        }
+
+        //clyde: normal behavior when far away and random behavoir when close
+        else if (color.equalsIgnoreCase("orange")){
+            if (Math.min(distance1, distance2) < 5){
+                targetX = ghostGridX + (int) (Math.random() * 9) - 4;
+                targetY = ghostGridY + (int) (Math.random() * 9) - 4;
+            }
+        }
+
+        //determine horizontal direction
+        if (targetX < ghostGridX){
+            closerPlayerHorizontalDirection = "left";
+        }
+        else if (targetX > ghostGridX){
+            closerPlayerHorizontalDirection = "right";
         }
         else{
-            System.out.println("CLOSER PLAYER IS NOT WORKING");
+            closerPlayerHorizontalDirection = "same";
+        }
+
+        //determine vertical direction
+        if (targetY < ghostGridY){
+            closerPlayerVerticalDirection = "up";
+        }
+        else if (targetY > ghostGridY){
+            closerPlayerVerticalDirection = "down";
+        }
+        else{
+            closerPlayerVerticalDirection = "same";
         }
     }
 
@@ -111,4 +165,34 @@ public class Ghost{
         }
     }
 
+    //get methods
+    public int getX(){
+    return x;
+    }
+
+    public int getY(){
+        return y;
+    }
+
+    public String getDirection(){
+        return direction;
+    }
+    
+    public String getCloserPlayerHorizontalDirection(){
+        return closerPlayerHorizontalDirection;
+    }
+
+    public String getCloserPlayerVerticalDirection(){
+        return closerPlayerVerticalDirection;
+    }
+
+    //set methods
+    public void setDirection(String direction){
+        this.direction = direction;
+    }
+
+    public void setPos(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
 }
