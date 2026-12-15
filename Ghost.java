@@ -127,7 +127,7 @@ public class Ghost{
             }
         }
 
-        //clyde: normal behavior when far away and random behavoir when close
+        //clyde: normal behavior when far away and random behavior when close
         else if (color.equalsIgnoreCase("orange")){
             if (Math.min(distance1, distance2) < 5){
                 targetX = ghostGridX + (int) (Math.random() * 9) - 4;

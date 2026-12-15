@@ -95,7 +95,7 @@ public class PacMan {
 					currentDirection1 = player1.getDirection();
 					nextDirection1 = player1.getNextDirection();
 
-					//if the player can move in their buffed direction, change that to their current direction
+					//if the player can move in their buffered direction, change that to their current direction
 					if (allowMovement(1, nextDirection1)){
 						player1.setDirection(nextDirection1);
 					}
@@ -126,7 +126,7 @@ public class PacMan {
 					currentDirection2 = player2.getDirection();
 					nextDirection2 = player2.getNextDirection();
 
-					//if the player can move in their buffed direction, change that to their current direction
+					//if the player can move in their buffered direction, change that to their current direction
 					if (allowMovement(2, nextDirection2)){
 						player2.setDirection(nextDirection2);
 					}
@@ -597,7 +597,7 @@ public class PacMan {
 		
 	}
 
-	//movement and buggered movement
+	//movement and buffered movement
 	private boolean allowMovement(int player, String direction){
 		//get current attributes of the player
 		int x, y;
