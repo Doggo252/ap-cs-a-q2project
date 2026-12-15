@@ -525,13 +525,13 @@ public class PacMan {
 			if (fruitActive == true){
 				fruit.drawFruit(g);
 			}
-			//draw players on top
-			drawPlayers(g, g2d);
 			//draw the ghosts
 			blinky.drawGhost(g);
 			pinky.drawGhost(g);
 			inky.drawGhost(g);
 			clyde.drawGhost(g);
+			//draw players on top
+			drawPlayers(g, g2d);
 		} else {
 			//draw menu if game not running
 			menu.drawMenu(g, g2d);
