@@ -347,15 +347,15 @@ public class PacMan {
 		//calculate the current distance between player 1 and each ghost
 		int distanceFromGhost1 = (int) (Math.pow(x1center - blinkyCenterX, 2)) + (int) (Math.pow(y1center - blinkyCenterY, 2));
 		closestGhost = "blinky";
-		if ((int) (Math.pow(x1center - inkyCenterX, 2)) + (int) (Math.pow(y1center - inkyCenterY, 2)) < distanceFromGhost1){
+		if (((int) (Math.pow(x1center - inkyCenterX, 2)) + (int) (Math.pow(y1center - inkyCenterY, 2)) < distanceFromGhost1) && inky.isActive()){
 			distanceFromGhost1 = (int) (Math.pow(x1center - inkyCenterX, 2)) + (int) (Math.pow(y1center - inkyCenterY, 2));
 			closestGhost = "inky";
 		}
-		if ((int) (Math.pow(x1center - pinkyCenterX, 2)) + (int) (Math.pow(y1center - pinkyCenterY, 2)) < distanceFromGhost1){
+		if (((int) (Math.pow(x1center - pinkyCenterX, 2)) + (int) (Math.pow(y1center - pinkyCenterY, 2)) < distanceFromGhost1) && pinky.isActive()){
 			distanceFromGhost1 = (int) (Math.pow(x1center - pinkyCenterX, 2)) + (int) (Math.pow(y1center - pinkyCenterY, 2));
 			closestGhost = "pinky";
 		}
-		if ((int) (Math.pow(x1center - clydeCenterX, 2)) + (int) (Math.pow(y1center - clydeCenterY, 2)) < distanceFromGhost1){
+		if (((int) (Math.pow(x1center - clydeCenterX, 2)) + (int) (Math.pow(y1center - clydeCenterY, 2)) < distanceFromGhost1) && clyde.isActive()){
 			distanceFromGhost1 = (int) (Math.pow(x1center - clydeCenterX, 2)) + (int) (Math.pow(y1center - clydeCenterY, 2));
 			closestGhost = "clyde";
 		}
@@ -403,15 +403,15 @@ public class PacMan {
 		//calculate the current distance between player 2 and each ghost
 		int distanceFromGhost2 = (int) (Math.pow(x2center - blinkyCenterX, 2)) + (int) (Math.pow(y2center - blinkyCenterY, 2));
 		closestGhost = "blinky";
-		if ((int) (Math.pow(x2center - inkyCenterX, 2)) + (int) (Math.pow(y2center - inkyCenterY, 2)) < distanceFromGhost2){
+		if (((int) (Math.pow(x2center - inkyCenterX, 2)) + (int) (Math.pow(y2center - inkyCenterY, 2)) < distanceFromGhost2) && inky.isActive()){
 			distanceFromGhost2 = (int) (Math.pow(x2center - inkyCenterX, 2)) + (int) (Math.pow(y2center - inkyCenterY, 2));
 			closestGhost = "inky";
 		}
-		if ((int) (Math.pow(x2center - pinkyCenterX, 2)) + (int) (Math.pow(y2center - pinkyCenterY, 2)) < distanceFromGhost2){
+		if (((int) (Math.pow(x2center - pinkyCenterX, 2)) + (int) (Math.pow(y2center - pinkyCenterY, 2)) < distanceFromGhost2) && pinky.isActive()){
 			distanceFromGhost2 = (int) (Math.pow(x2center - pinkyCenterX, 2)) + (int) (Math.pow(y2center - pinkyCenterY, 2));
 			closestGhost = "pinky";
 		}
-		if ((int) (Math.pow(x2center - clydeCenterX, 2)) + (int) (Math.pow(y2center - clydeCenterY, 2)) < distanceFromGhost2){
+		if (((int) (Math.pow(x2center - clydeCenterX, 2)) + (int) (Math.pow(y2center - clydeCenterY, 2)) < distanceFromGhost2) && clyde.isActive()){
 			distanceFromGhost2 = (int) (Math.pow(x2center - clydeCenterX, 2)) + (int) (Math.pow(y2center - clydeCenterY, 2));
 			closestGhost = "clyde";
 		}
@@ -889,6 +889,22 @@ public class PacMan {
 			if (!ghost.isActive()){
 				continue;
 			}
+			
+			//find the opposite of the ghost's current direction
+			String opposite = "";
+			if (ghost.getDirection().equalsIgnoreCase("up")){
+				opposite = "down";
+			}
+			else if (ghost.getDirection().equalsIgnoreCase("down")){
+				opposite = "up";
+			}
+			else if (ghost.getDirection().equalsIgnoreCase("left")){
+				opposite = "right";
+			}
+			else if (ghost.getDirection().equalsIgnoreCase("right")){
+				opposite = "left";
+			}
+
 			//only choose a new direction when lined up with a tile
 			if (ghost.getX() % 50 == 0 && ghost.getY() % 50 == 0){
 				ghost.pathfind(player1Pos, player2Pos, player1.getDirection(), player2.getDirection());
@@ -897,40 +913,39 @@ public class PacMan {
 				String vertical = ghost.getCloserPlayerVerticalDirection();
 
 				//try moving horizontally toward the closer player
-				if (!horizontal.equals("same") && allowGhostMovement(ghost, horizontal)){
+				if (!horizontal.equals("same") && allowGhostMovement(ghost, horizontal) && !horizontal.equals(opposite)){
 					ghost.setDirection(horizontal);
 				}
 				//otherwise try moving vertically toward the closer player
-				else if (!vertical.equals("same") && allowGhostMovement(ghost, vertical)){
+				else if (!vertical.equals("same") && allowGhostMovement(ghost, vertical) && !vertical.equals(opposite)){
 					ghost.setDirection(vertical);
 				}
-				//if neither direction works, find another open direction
+				//if neither direction works, find another random open direction
 				else {
 					int random = (int) (Math.random() * 4);
+					boolean foundDirection = false;
 
 					for (int i = 0; i < 4; i++) {
-						if (random == 0 && allowGhostMovement(ghost, "up")) {
-							ghost.setDirection("up");
-							break;
-						}
-						else if (random == 1 && allowGhostMovement(ghost, "down")) {
-							ghost.setDirection("down");
-							break;
-						}
-						else if (random == 2 && allowGhostMovement(ghost, "left")) {
-							ghost.setDirection("left");
-							break;
-						}
-						else if (random == 3 && allowGhostMovement(ghost, "right")) {
-							ghost.setDirection("right");
+						String randomDirection = "";
+
+						if (random == 0) randomDirection = "up";
+						else if (random == 1) randomDirection = "down";
+						else if (random == 2) randomDirection = "left";
+						else if (random == 3) randomDirection = "right";
+
+						if (!randomDirection.equals(opposite) && allowGhostMovement(ghost, randomDirection)){
+							ghost.setDirection(randomDirection);
+							foundDirection = true;
 							break;
 						}
 
 						random++;
+						if (random == 4) random = 0;
+					}
 
-						if (random == 4) {
-							random = 0;
-						}
+					//if no other direction is available, allow the ghost to turn around
+					if (!foundDirection && allowGhostMovement(ghost, opposite)){
+						ghost.setDirection(opposite);
 					}
 				}
         	}
