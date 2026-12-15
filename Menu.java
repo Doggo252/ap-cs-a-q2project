@@ -117,7 +117,10 @@ public class Menu implements ActionListener {
             writeText(g2d, 244, 302, "BATTLE ROYALE", pacManMed, white);
             drawRect(g, 110, 288, 120, 4, yellow);
             drawRect(g, 570, 288, 120, 4, yellow);
-            //make sure buttons are on if turned off earlier
+            //make sure buttons are on and in the right position if turned off earlier
+            playButton.setLocation(300, 410);
+            helpButton.setLocation(300, 510);
+            settingsButton.setLocation(300, 610);
             playButton.setVisible(true);
             helpButton.setVisible(true);
             settingsButton.setVisible(true);
@@ -323,8 +326,11 @@ public class Menu implements ActionListener {
             if (menu.equalsIgnoreCase("gameover")){
                 player1.resetStats();
                 player2.resetStats();
+                menu = "default";
             }
-            startRound.run();
+            else{
+                startRound.run();
+            }
             playButton.setVisible(false);
             helpButton.setVisible(false);
             settingsButton.setVisible(false);
