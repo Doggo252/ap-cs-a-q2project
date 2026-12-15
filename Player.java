@@ -146,6 +146,7 @@ public class Player{
 
     //add a ghost eaten
     public void addGhostEaten(){
+        addScore(1);
         ghostsEaten++;
     }
 

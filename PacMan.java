@@ -378,6 +378,7 @@ public class PacMan {
 		//apply correct collision logic based on player 1 size
 		if (distanceFromGhost1 < touchingDistance1 && ghostActive){
 			if (player1.isBig()){
+				player1.addGhostEaten();
 				if (closestGhost.equalsIgnoreCase("blinky")){
 					blinky.ghostEaten();
 				}
@@ -432,6 +433,7 @@ public class PacMan {
 		//apply correct collision logic based on player 2 size
 		if (distanceFromGhost2 < touchingDistance2 && ghostActive){
 			if (player2.isBig()){
+				player2.addGhostEaten();
 				if (closestGhost.equalsIgnoreCase("blinky")){
 					blinky.ghostEaten();
 				}
