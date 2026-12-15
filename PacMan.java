@@ -189,6 +189,7 @@ public class PacMan {
 				//check player-player collision
 				if (player1.isAlive() && player2.isAlive()){
 					checkCollisionPlayers();
+					checkCollisionGhosts();
 				}
 
 				//check if players are big, time is based on which round we are in
@@ -292,7 +293,166 @@ public class PacMan {
 		}
 	}
 
-	//public void checkCollisionGhost(Ghost[] ghosts){}
+		private void checkCollisionGhosts(){
+		//find the center of ghosts
+		int blinkyCenterX = blinky.getX() + 25;
+		int blinkyCenterY = blinky.getY() + 25;
+		int inkyCenterX = inky.getX() + 25;
+		int inkyCenterY = inky.getY() + 25;
+		int pinkyCenterX = pinky.getX() + 25;
+		int pinkyCenterY = pinky.getY() + 25;
+		int clydeCenterX = clyde.getX() + 25;
+		int clydeCenterY = clyde.getY() + 25;
+		//find the radius and center of players
+		int x1center = player1.getPos()[0] + 25;
+		int y1center = player1.getPos()[1] + 25;
+		int x2center = player2.getPos()[0] + 25;
+		int y2center = player2.getPos()[1] + 25;
+		int radius1, radius2;
+
+
+		//set radius based on if player is big
+		if (player1.isBig()){
+			radius1 = 50;
+		}
+		else{
+			radius1 = 25;
+		}
+
+		if (player2.isBig()){
+			radius2 = 50;
+		}
+		else{
+			radius2 = 25;
+		}
+
+		//calculate the distance at which player 1 would be touching a ghost
+		int touchingDistance1 = (int) (Math.pow(radius1 + 25, 2));
+		if (touchingDistance1 == 2500){
+			touchingDistance1 = 2000;
+		}
+		else {
+			touchingDistance1 -= 1500;
+		}
+		//calculate the distance at which player 2 would be touching a ghost
+		int touchingDistance2 = (int) (Math.pow(radius2 + 25, 2));
+		if (touchingDistance2 == 2500){
+			touchingDistance2 = 2000;
+		}
+		else {
+			touchingDistance2 -= 1500;
+		}
+
+		String closestGhost;
+		//calculate the current distance between player 1 and each ghost
+		int distanceFromGhost1 = (int) (Math.pow(x1center - blinkyCenterX, 2)) + (int) (Math.pow(y1center - blinkyCenterY, 2));
+		closestGhost = "blinky";
+		if ((int) (Math.pow(x1center - inkyCenterX, 2)) + (int) (Math.pow(y1center - inkyCenterY, 2)) < distanceFromGhost1){
+			distanceFromGhost1 = (int) (Math.pow(x1center - inkyCenterX, 2)) + (int) (Math.pow(y1center - inkyCenterY, 2));
+			closestGhost = "inky";
+		}
+		if ((int) (Math.pow(x1center - pinkyCenterX, 2)) + (int) (Math.pow(y1center - pinkyCenterY, 2)) < distanceFromGhost1){
+			distanceFromGhost1 = (int) (Math.pow(x1center - pinkyCenterX, 2)) + (int) (Math.pow(y1center - pinkyCenterY, 2));
+			closestGhost = "pinky";
+		}
+		if ((int) (Math.pow(x1center - clydeCenterX, 2)) + (int) (Math.pow(y1center - clydeCenterY, 2)) < distanceFromGhost1){
+			distanceFromGhost1 = (int) (Math.pow(x1center - clydeCenterX, 2)) + (int) (Math.pow(y1center - clydeCenterY, 2));
+			closestGhost = "clyde";
+		}
+
+		//check if closest ghost is alive
+		boolean ghostActive;
+		if (closestGhost.equalsIgnoreCase("blinky")){
+			ghostActive = blinky.isActive();
+		}
+		else if (closestGhost.equalsIgnoreCase("inky")){
+			ghostActive = inky.isActive();
+		}
+		else if (closestGhost.equalsIgnoreCase("pinky")){
+			ghostActive = pinky.isActive();
+		}
+		else{
+			ghostActive = clyde.isActive();
+		}
+		
+		//apply correct collision logic based on player 1 size
+		if (distanceFromGhost1 < touchingDistance1 && ghostActive){
+			if (player1.isBig()){
+				if (closestGhost.equalsIgnoreCase("blinky")){
+					blinky.ghostEaten();
+				}
+				else if (closestGhost.equalsIgnoreCase("inky")){
+					inky.ghostEaten();
+				}
+				else if (closestGhost.equalsIgnoreCase("pinky")){
+					pinky.ghostEaten();
+				}
+				else{
+					clyde.ghostEaten();
+				}
+			}
+			else{
+				player1.die();
+				player2.otherPlayerDied();
+				player2.addScore(3);
+				player2.addWin();
+			}
+		}
+
+		//calculate the current distance between player 2 and each ghost
+		int distanceFromGhost2 = (int) (Math.pow(x2center - blinkyCenterX, 2)) + (int) (Math.pow(y2center - blinkyCenterY, 2));
+		closestGhost = "blinky";
+		if ((int) (Math.pow(x2center - inkyCenterX, 2)) + (int) (Math.pow(y2center - inkyCenterY, 2)) < distanceFromGhost2){
+			distanceFromGhost2 = (int) (Math.pow(x2center - inkyCenterX, 2)) + (int) (Math.pow(y2center - inkyCenterY, 2));
+			closestGhost = "inky";
+		}
+		if ((int) (Math.pow(x2center - pinkyCenterX, 2)) + (int) (Math.pow(y2center - pinkyCenterY, 2)) < distanceFromGhost2){
+			distanceFromGhost2 = (int) (Math.pow(x2center - pinkyCenterX, 2)) + (int) (Math.pow(y2center - pinkyCenterY, 2));
+			closestGhost = "pinky";
+		}
+		if ((int) (Math.pow(x2center - clydeCenterX, 2)) + (int) (Math.pow(y2center - clydeCenterY, 2)) < distanceFromGhost2){
+			distanceFromGhost2 = (int) (Math.pow(x2center - clydeCenterX, 2)) + (int) (Math.pow(y2center - clydeCenterY, 2));
+			closestGhost = "clyde";
+		}
+
+		//check if closest ghost is alive
+		if (closestGhost.equalsIgnoreCase("blinky")){
+			ghostActive = blinky.isActive();
+		}
+		else if (closestGhost.equalsIgnoreCase("inky")){
+			ghostActive = inky.isActive();
+		}
+		else if (closestGhost.equalsIgnoreCase("pinky")){
+			ghostActive = pinky.isActive();
+		}
+		else{
+			ghostActive = clyde.isActive();
+		}
+		
+		//apply correct collision logic based on player 2 size
+		if (distanceFromGhost2 < touchingDistance2 && ghostActive){
+			if (player2.isBig()){
+				if (closestGhost.equalsIgnoreCase("blinky")){
+					blinky.ghostEaten();
+				}
+				else if (closestGhost.equalsIgnoreCase("inky")){
+					inky.ghostEaten();
+				}
+				else if (closestGhost.equalsIgnoreCase("pinky")){
+					pinky.ghostEaten();
+				}
+				else{
+					clyde.ghostEaten();
+				}
+			}
+			else{
+				player2.die();
+				player1.otherPlayerDied();
+				player1.addScore(3);
+				player1.addWin();
+			}
+		}
+	}
 
 	//reset all the variables and directions and timers for starting a new round
 	public void startRound() {
@@ -321,6 +481,10 @@ public class PacMan {
 		pinky.setDirection("up");
 		inky.setDirection("right");
 		clyde.setDirection("down");
+		blinky.resetState();
+		pinky.resetState();
+		inky.resetState();
+		clyde.resetState();
 
 		//environment and pellets
 		createEnvironment();
@@ -721,6 +885,12 @@ public class PacMan {
     Ghost[] ghosts = {blinky, pinky, inky, clyde};
 
 		for (Ghost ghost : ghosts){
+	
+			ghost.updateStatus(environment, player1.getPos()[0], player1.getPos()[1], player2.getPos()[0], player2.getPos()[1]);
+
+			if (!ghost.isActive()){
+				continue;
+			}
 			//only choose a new direction when lined up with a tile
 			if (ghost.getX() % 50 == 0 && ghost.getY() % 50 == 0){
 				ghost.pathfind(player1Pos, player2Pos, player1.getDirection(), player2.getDirection());

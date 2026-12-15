@@ -10,11 +10,20 @@ public class Ghost{
     private String color, closerPlayerHorizontalDirection, closerPlayerVerticalDirection;
     private String direction = "left";
     private BufferedImage blinky, inky, pinky, clyde;
+    private boolean eaten, respawning, visible;
+    private Stopwatch eatenTimer, respawnTimer, flashTimer;
     //initialization constructor
     public Ghost(int x, int y, String color){
         this.x = x;
         this.y = y;
         this.color = color;
+        eaten = true;
+        visible = false;
+        respawning = true;
+        //timers
+        eatenTimer = new Stopwatch();
+        respawnTimer = new Stopwatch();
+        flashTimer = new Stopwatch();
         try {
             blinky = ImageIO.read(new File("images/ghostRed.png"));
             inky = ImageIO.read(new File("images/ghostCyan.png"));
@@ -150,19 +159,75 @@ public class Ghost{
     }
 
     public void drawGhost(Graphics g){
-        //draw ghost depending on which ghost it is
-        if (color.equalsIgnoreCase("red")){
-            g.drawImage(blinky, x, y, null);
+        if (!eaten && visible){
+            //draw ghost depending on which ghost it is
+            if (color.equalsIgnoreCase("red")){
+                g.drawImage(blinky, x, y, null);
+            }
+            else if (color.equalsIgnoreCase("cyan")){
+                g.drawImage(inky, x, y, null);
+            }
+            else if (color.equalsIgnoreCase("pink")){
+                g.drawImage(pinky, x, y, null);
+            }
+            else{
+                g.drawImage(clyde, x, y, null);
+            }
         }
-        else if (color.equalsIgnoreCase("cyan")){
-            g.drawImage(inky, x, y, null);
+    }
+    //starts the timer when a ghost gets eaten
+    public void ghostEaten(){
+        eaten = true;
+        eatenTimer.start();
+    }
+
+    //checks whether the ghost is eaten
+    public boolean isActive(){
+        return (!eaten && !respawning);
+    }
+
+    //getting eaten and respawning
+    public void updateStatus(Environment[] environment, int player1X, int player1Y, int player2X, int player2Y){
+
+        //respawn the ghost after 3 seconds
+        if (eaten && eatenTimer.hasTimePassed(3)){
+            int column, row;
+
+            //find a random open tile that isn't occupied by a player
+            do {
+                column = (int) (Math.random() * 16) + 1;
+                row = (int) (Math.random() * 16) + 1;
+            } while (environment[(row - 1) * 16 + column - 1].getFilledTile() || (column == (player1X + 25) / 50 + 1 && row == (player1Y + 25) / 50 + 1) || (column == (player2X + 25) / 50 + 1 && row == (player2Y + 25) / 50 + 1));
+
+            x = (column - 1) * 50;
+            y = (row - 1) * 50;
+
+            eaten = false;
+            respawning = true;
+            visible = true;
+
+            respawnTimer.start();
+            flashTimer.start();
         }
-        else if (color.equalsIgnoreCase("pink")){
-            g.drawImage(pinky, x, y, null);
+
+        //flash for 2 seconds before becoming active
+        if (respawning){
+            if (respawnTimer.hasTimePassed(2)){
+                respawning = false;
+                visible = true;
+            }
+            else if (flashTimer.hasTimePassed(0.15)){
+                visible = !visible;
+                flashTimer.start();
+            }
         }
-        else{
-            g.drawImage(clyde, x, y, null);
-        }
+    }
+
+    //resets the ghost's status when a new round starts
+    public void resetState(){
+        eaten = true;
+        respawning = true;
+        visible = false;
     }
 
     //get methods

@@ -144,6 +144,16 @@ public class Player{
         pelletsCollected += 1;
     }
 
+    //add a ghost eaten
+    public void addGhostEaten(){
+        ghostsEaten++;
+    }
+
+    //return ghosts eaten
+    public int getGhostsEaten(){
+        return ghostsEaten;
+    }
+
     //make the pacman big
     public void becomeBig(){
         big = true;
