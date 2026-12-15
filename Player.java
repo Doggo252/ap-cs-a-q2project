@@ -229,6 +229,11 @@ public class Player{
     //kill player when the other player dies
     public void otherPlayerDied(){
         moveSpeed = 0;
+        if (big){
+            mouth = 45;
+            startAngle = base + mouth;
+            fillAngle = 360 - 2 * mouth;
+        }   
     }
 
     //dead animation

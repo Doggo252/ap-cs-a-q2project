@@ -15,7 +15,7 @@ public class PacMan {
 	private Ghost blinky, pinky, inky, clyde;	
 	private Fruit fruit;
 	private Stopwatch animationTimer, moveTimer, fruitTimer;
-	private BufferedImage gameMap;
+	private BufferedImage gameMap, pellet, pelletBig;
 	//primitives
 	private int round;
 	private boolean gameRunning, fruitActive;
@@ -41,13 +41,15 @@ public class PacMan {
 		environment = new Environment[256];
 		pellets = new Pellet[256];
 		createEnvironment();
-		createPelletFormation();
-		//load the fancy game map image
+		//load the game map, pellets
 		try {
             gameMap = ImageIO.read(new File("images/maze.png"));
+            pellet = ImageIO.read(new File("images/pellet.png"));
+            pelletBig = ImageIO.read(new File("images/pelletBig.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
+		
 		//animation, move, and fruit timers
 		animationTimer = new Stopwatch();
         moveTimer = new Stopwatch();
@@ -253,7 +255,7 @@ public class PacMan {
 		//apply correct collision logic based on player sizes
 		if (distanceBetweenPlayers < touchingDistance){
 			if (player1.isBig() && player2.isBig()){
-				bouncePlayers();
+				bouncePlayers(x1center, y1center, x2center, y2center);
 			}
 			else if (player1.isBig()){
 				player2.die();
@@ -268,27 +270,35 @@ public class PacMan {
 				player2.addWin();
 			}
 			else{
-				bouncePlayers();
+				bouncePlayers(x1center, y1center, x2center, y2center);
 			}
 		}
 	}
 
 	//makes players face opposite directions if they touch each other
-	private void bouncePlayers(){
-		if ((player1.getDirection().equals("right")) && (player2.getDirection().equals("left"))){
+	private void bouncePlayers(int x1center, int y1center, int x2center, int y2center){
+		if ((player1.getDirection().equals("right")) && (x1center < x2center)){
 			player1.setNextDirection("left");
-			player2.setNextDirection("right");
 		}
-		else if ((player1.getDirection().equals("left")) && (player2.getDirection().equals("right"))){
+		else if ((player1.getDirection().equals("left")) && (x1center > x2center)){
 			player1.setNextDirection("right");
+		}
+		else if ((player1.getDirection().equals("down")) && (y1center < y2center)){
+			player1.setNextDirection("up");
+		}
+		else if ((player1.getDirection().equals("up")) && (y1center > y2center)){
+			player1.setNextDirection("down");
+		}
+		if ((player2.getDirection().equals("right")) && (x1center > x2center)){
 			player2.setNextDirection("left");
 		}
-		else if ((player1.getDirection().equals("up")) && (player2.getDirection().equals("down"))){
-			player1.setNextDirection("down");
+		else if ((player2.getDirection().equals("left")) && (x1center < x2center)){
+			player2.setNextDirection("right");
+		}
+		else if ((player2.getDirection().equals("down")) && (y1center > y2center)){
 			player2.setNextDirection("up");
 		}
-		else if ((player1.getDirection().equals("down")) && (player2.getDirection().equals("up"))){
-			player1.setNextDirection("up");
+		else if ((player2.getDirection().equals("up")) && (y1center < y2center)){
 			player2.setNextDirection("down");
 		}
 	}
@@ -783,7 +793,7 @@ public class PacMan {
 			else{
 				pelletInTile = false;
 			}
-			pellets[i] = new Pellet(column, row, pelletInTile, big);
+			pellets[i] = new Pellet(column, row, pelletInTile, big, pellet, pelletBig);
 			if (column >= 16){
 				column = 0;
 				row++;
@@ -819,7 +829,7 @@ public class PacMan {
 						player1.becomeBig();
 					}
 				}
-				if ((playerGridX2 == pelletGridX) && (playerGridY2 == pelletGridY)){
+				else if ((playerGridX2 == pelletGridX) && (playerGridY2 == pelletGridY)){
 					each.pelletEaten();
 					player2.addPelletCollected();
 					if (each.isBig()){

@@ -1,7 +1,5 @@
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.*;
-import javax.imageio.ImageIO;
 
 public class Pellet{
     //instance variables
@@ -9,17 +7,13 @@ public class Pellet{
     private boolean filled, big;
     private BufferedImage pellet, pelletBig;
     //initialization constructor
-    public Pellet(int column, int row, boolean filled, boolean big){
+    public Pellet(int column, int row, boolean filled, boolean big, BufferedImage pellet, BufferedImage pelletBig){
         this.column = column;
         this.row = row;
 		this.filled = filled;
         this.big = big;
-        try {
-            pellet = ImageIO.read(new File("images/pellet.png"));
-            pelletBig = ImageIO.read(new File("images/pelletBig.png"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        this.pellet = pellet;
+        this.pelletBig = pelletBig;
     }
 
     public boolean getFilledPelletTile(){
