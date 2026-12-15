@@ -1005,9 +1005,9 @@ public class PacMan {
 	//9 key
 	public void debugKey(){
 		if (gameRunning){
-			// End the current round
+			//end the current round
 			gameRunning = false;
-			// Add 3 points to each player
+			//add 3 points to each player
 			player1.addScore(3);
 			player2.addScore(3);
 			if (player1.getScore() >= 25 || player2.getScore() >= 25){
@@ -1019,7 +1019,7 @@ public class PacMan {
 			}
 		}
 		else{
-			// Hide buttons and start the next round
+			//hide buttons and start the next round
 			menu.debugMenu();
 			if (player1.getScore() >= 25 || player2.getScore() >= 25){
 				player1.resetStats();
