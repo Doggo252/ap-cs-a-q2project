@@ -877,7 +877,7 @@ public class PacMan {
 			player1.addFruitCollected();
 			createPelletFormation();
 		}
-		if ((playerGridX2 == fruitGridX) && (playerGridY2 == fruitGridY)){
+		else if ((playerGridX2 == fruitGridX) && (playerGridY2 == fruitGridY)){
 			fruit.fruitEaten();
 			fruitActive = false;
 			player2.addFruitCollected();
