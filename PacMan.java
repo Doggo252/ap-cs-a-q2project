@@ -475,10 +475,6 @@ public class PacMan {
 		player2.setNextDirection("left");
 
 		//reset ghost positions and directions
-		blinky.setPos(300, 300);
-		pinky.setPos(350, 300);
-		inky.setPos(400, 300);
-		clyde.setPos(450, 300);
 		blinky.setDirection("left");
 		pinky.setDirection("up");
 		inky.setDirection("right");
