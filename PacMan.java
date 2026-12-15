@@ -440,28 +440,31 @@ public class PacMan {
 			ghostActive = clyde.isActive();
 		}
 		
-		//apply correct collision logic based on player 2 size
-		if (distanceFromGhost2 < touchingDistance2 && ghostActive){
-			if (player2.isBig()){
-				player2.addGhostEaten();
-				if (closestGhost.equalsIgnoreCase("blinky")){
-					blinky.ghostEaten();
-				}
-				else if (closestGhost.equalsIgnoreCase("inky")){
-					inky.ghostEaten();
-				}
-				else if (closestGhost.equalsIgnoreCase("pinky")){
-					pinky.ghostEaten();
+		
+		if (player1.isAlive()){
+			//apply correct collision logic based on player 2 size
+			if (distanceFromGhost2 < touchingDistance2 && ghostActive){
+				if (player2.isBig()){
+					player2.addGhostEaten();
+					if (closestGhost.equalsIgnoreCase("blinky")){
+						blinky.ghostEaten();
+					}
+					else if (closestGhost.equalsIgnoreCase("inky")){
+						inky.ghostEaten();
+					}
+					else if (closestGhost.equalsIgnoreCase("pinky")){
+						pinky.ghostEaten();
+					}
+					else{
+						clyde.ghostEaten();
+					}
 				}
 				else{
-					clyde.ghostEaten();
+					player2.die();
+					player1.otherPlayerDied();
+					player1.addScore(3);
+					player1.addWin();
 				}
-			}
-			else{
-				player2.die();
-				player1.otherPlayerDied();
-				player1.addScore(3);
-				player1.addWin();
 			}
 		}
 	}
