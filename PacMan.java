@@ -1014,6 +1014,8 @@ public class PacMan {
 		if (gameRunning){
 			//end the current round
 			gameRunning = false;
+			player1.stopSounds();
+			player2.stopSounds();
 			//add 3 points to each player
 			player1.addScore(3);
 			player2.addScore(3);

@@ -163,6 +163,13 @@ public class Player{
         score += amount;
     }
 
+    public void stopSounds(){
+        chompSound.stop();
+        chompSound.setFramePosition(0);
+        pelletSound.stop();
+        pelletSound.setFramePosition(0);
+    }
+
     //pellet adder and getter
     public int getPelletsCollected(){
         return pelletsCollected;
@@ -339,6 +346,7 @@ public class Player{
 
     //restart game (ro)
     public void restartGame(){
+        stopSounds();
         moveSpeed = 3;
         alive = true;
         deadAnimationFinished = false;
