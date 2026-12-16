@@ -6,6 +6,7 @@ import java.io.*;
 import javax.imageio.ImageIO;
 
 
+
 public class PacMan {
 	//custom classes
 	private Environment[] environment;
@@ -75,6 +76,10 @@ public class PacMan {
 		if (moveTimer.hasTimePassed(0.016)){
 			//updates only while game is running
 			if (gameRunning){
+
+				//sound updates
+				player1.update();
+				player2.update();
 
 				//[START MOVE LOGIC]
 
@@ -152,7 +157,9 @@ public class PacMan {
 
 				moveTimer.start();
 				
-				updateGhosts();
+				if (player1.isAlive() && player2.isAlive()){
+					updateGhosts();
+				}
 
 				//[END MOVE LOGIC]
 				
@@ -889,11 +896,11 @@ public class PacMan {
 	}	
 
 	private void updateGhosts(){
-    int[] player1Pos = player1.getPos();
-    int[] player2Pos = player2.getPos();
+		int[] player1Pos = player1.getPos();
+		int[] player2Pos = player2.getPos();
 
-    //update each ghost
-    Ghost[] ghosts = {blinky, pinky, inky, clyde};
+		//update each ghost
+		Ghost[] ghosts = {blinky, pinky, inky, clyde};
 
 		for (Ghost ghost : ghosts){
 	

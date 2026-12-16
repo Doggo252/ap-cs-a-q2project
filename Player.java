@@ -1,4 +1,7 @@
 import java.awt.*;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import java.io.*;
 
 public class Player{
     private int x, y, diameter, score, pelletsCollected, fruitsCollected, ghostsEaten, wins, mouth, base, opacity;
@@ -6,7 +9,8 @@ public class Player{
     private boolean opening, big, alive, deadAnimationFinished;
     private Color color;
     private String direction, nextDirection, colorString;
-    private Stopwatch bigTimer, deadAnimation;
+    private Stopwatch bigTimer, deadAnimation, pelletTimer;
+    private Clip chompSound, deathSound, fruitEatSound, ghostEatSound, pelletSound;
 
     public Player(int x, int y, String color, String direction){
         opacity = 255;
@@ -32,8 +36,32 @@ public class Player{
         big = false;
         bigTimer = new Stopwatch();
         deadAnimation = new Stopwatch();
+        pelletTimer = new Stopwatch();
         alive = true;
         deadAnimationFinished = false;
+
+        //gamestart
+        try {
+            chompSound = AudioSystem.getClip();
+            deathSound = AudioSystem.getClip();
+            fruitEatSound = AudioSystem.getClip();
+            ghostEatSound = AudioSystem.getClip();
+            pelletSound = AudioSystem.getClip();
+            chompSound.open(AudioSystem.getAudioInputStream(new File("sounds/chomp.wav").getAbsoluteFile()));
+            deathSound.open(AudioSystem.getAudioInputStream(new File("sounds/death.wav").getAbsoluteFile()));
+            fruitEatSound.open(AudioSystem.getAudioInputStream(new File("sounds/eatFruit.wav").getAbsoluteFile()));
+            ghostEatSound.open(AudioSystem.getAudioInputStream(new File("sounds/eatGhost.wav").getAbsoluteFile()));
+            pelletSound.open(AudioSystem.getAudioInputStream(new File("sounds/eatPellet.wav").getAbsoluteFile()));
+        } catch (Exception exc) {
+            exc.printStackTrace();
+        }
+    }
+
+    public void update(){
+        if (pelletTimer.hasTimePassed(0.35)){
+            pelletSound.stop();
+            pelletSound.setFramePosition(0);
+        }
     }
 
     //draw the actual pacman
@@ -142,12 +170,17 @@ public class Player{
 
     public void addPelletCollected(){
         pelletsCollected += 1;
+        pelletTimer.start();
+        pelletSound.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
     //add a ghost eaten
     public void addGhostEaten(){
         addScore(1);
         ghostsEaten++;
+        ghostEatSound.stop();
+        ghostEatSound.setFramePosition(0);
+        ghostEatSound.start();
     }
 
     //return ghosts eaten
@@ -158,6 +191,7 @@ public class Player{
     //make the pacman big
     public void becomeBig(){
         big = true;
+        chompSound.loop(Clip.LOOP_CONTINUOUSLY);
         moveSpeed = 3.5;
         moveProgress = 0;
         bigTimer.start();
@@ -175,11 +209,19 @@ public class Player{
         if (big){
             if (bigTimer.hasTimePassed(bigTime)){
                 big = false;
+                chompSound.stop();
+                chompSound.setFramePosition(0);
+
                 if (moveSpeed != 0){
                     moveSpeed = 3;
                 }
                 moveProgress = 0;
             }
+        }
+
+        if (moveSpeed == 0){
+            chompSound.stop();
+            chompSound.setFramePosition(0);
         }
     }
 
@@ -199,6 +241,9 @@ public class Player{
     public void addFruitCollected(){
         addScore(1);
         fruitsCollected++;
+        fruitEatSound.stop();
+        fruitEatSound.setFramePosition(0);
+        fruitEatSound.start();
     }
 
     public int getFruitsCollected(){
@@ -220,6 +265,7 @@ public class Player{
             moveSpeed = 0;
             alive = false;
             deadAnimation.start();
+            deathSound.start();
             mouth = 0;
             startAngle = base + mouth;
             fillAngle = 360 - 2 * mouth;
@@ -271,8 +317,11 @@ public class Player{
                 else {
                     x = -100;
                     y = -100;
-                    deadAnimationFinished = true;
-                    
+                    if (!deathSound.isActive()){
+                        deadAnimationFinished = true;
+                        deathSound.stop();
+                        deathSound.setFramePosition(0);
+                    }
                 }
             }
         }
@@ -316,5 +365,4 @@ public class Player{
         ghostsEaten = 0;
         wins = 0;
     }
-
 }

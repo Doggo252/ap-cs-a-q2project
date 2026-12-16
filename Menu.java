@@ -6,6 +6,8 @@ import java.util.concurrent.ExecutionException;
 import java.io.*;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 
 public class Menu implements ActionListener {
     // instance variables
@@ -17,6 +19,8 @@ public class Menu implements ActionListener {
     private Screen screen;
     private BufferedImage statsTable;
     private Player player1, player2;
+    private Clip gameStartSound, intermissionSound;
+    private boolean firstTime;
 
     public Menu(Screen screen, Runnable startRound, Player player1, Player player2) {
         white = new Color(255, 255, 255);
@@ -93,6 +97,18 @@ public class Menu implements ActionListener {
         settingsButton.setBorder(BorderFactory.createLineBorder(yellow, 3)); //create a border object with color yellow, thickness 3
         settingsButton.setFont(pacManFont); //set the font to pacman
         settingsButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); //change the cursor to a grab cursor when hovering over the button
+
+        //gamestart
+        try {
+            gameStartSound = AudioSystem.getClip();
+            gameStartSound.open(AudioSystem.getAudioInputStream(new File("sounds/gameStart.wav").getAbsoluteFile()));
+            intermissionSound = AudioSystem.getClip();
+            intermissionSound.open(AudioSystem.getAudioInputStream(new File("sounds/intermission.wav").getAbsoluteFile()));
+        } catch (Exception exc) {
+            exc.printStackTrace();
+        }
+
+        firstTime = true;
     }
 
     //draw menu based on state
@@ -124,6 +140,10 @@ public class Menu implements ActionListener {
             playButton.setVisible(true);
             helpButton.setVisible(true);
             settingsButton.setVisible(true);
+            if (firstTime){
+                gameStartSound.start();
+                firstTime = false;
+            }
         }
         else if (menu.equals("help")){
             //panel
@@ -329,11 +349,13 @@ public class Menu implements ActionListener {
                 menu = "default";
             }
             else{
+                gameStartSound.stop();
                 startRound.run();
             }
             playButton.setVisible(false);
             helpButton.setVisible(false);
             settingsButton.setVisible(false);
+            intermissionSound.stop();
         }
         if (e.getSource() == helpButton) {
             stashedMenu = menu;
@@ -362,6 +384,10 @@ public class Menu implements ActionListener {
     //switch menu state based on passed in which player won
     public void endScreen(int playerThatDied){
         menu = "endscreen";
+        intermissionSound.stop();
+        intermissionSound.setFramePosition(0);
+        intermissionSound.start();
+
         if (playerThatDied == 1){
             this.playerThatDied = "Player 1 got eaten";
         }
@@ -377,6 +403,9 @@ public class Menu implements ActionListener {
     //set menu to gameover
     public void gameOver(){
         menu = "gameover";
+        intermissionSound.stop();
+        intermissionSound.setFramePosition(0);
+        intermissionSound.start();
     }
 
     //for debug key
