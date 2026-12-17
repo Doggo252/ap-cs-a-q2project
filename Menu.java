@@ -105,7 +105,8 @@ public class Menu implements ActionListener {
             intermissionSound = AudioSystem.getClip();
             intermissionSound.open(AudioSystem.getAudioInputStream(new File("sounds/intermission.wav").getAbsoluteFile()));
         } catch (Exception exc) {
-            exc.printStackTrace();
+            System.out.println("You do not have any connected output/audio device!\nPlease connect an audio device to your system before starting the game.");
+            System.exit(0);
         }
 
         firstTime = true;

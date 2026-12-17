@@ -54,7 +54,8 @@ public class Player{
             ghostEatSound.open(AudioSystem.getAudioInputStream(new File("sounds/eatGhost.wav").getAbsoluteFile()));
             pelletSound.open(AudioSystem.getAudioInputStream(new File("sounds/eatPellet.wav").getAbsoluteFile()));
         } catch (Exception exc) {
-            exc.printStackTrace();
+            System.out.println("You do not have any connected output/audio device!\nPlease connect an audio device to your system before starting the game.");
+            System.exit(0);
         }
 
         //change volume of pellet sound
