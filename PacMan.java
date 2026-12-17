@@ -360,10 +360,13 @@ public class PacMan {
 			touchingDistance2 -= 1500;
 		}
 
-		String closestGhost;
+		String closestGhost = "";
 		//calculate the current distance between player 1 and each ghost
-		int distanceFromGhost1 = (int) (Math.pow(x1center - blinkyCenterX, 2)) + (int) (Math.pow(y1center - blinkyCenterY, 2));
-		closestGhost = "blinky";
+		int distanceFromGhost1 = 999999;
+		if (blinky.isActive()){
+			closestGhost = "blinky";
+			distanceFromGhost1 = (int) (Math.pow(x1center - blinkyCenterX, 2)) + (int) (Math.pow(y1center - blinkyCenterY, 2));
+		}
 		if (((int) (Math.pow(x1center - inkyCenterX, 2)) + (int) (Math.pow(y1center - inkyCenterY, 2)) < distanceFromGhost1) && inky.isActive()){
 			distanceFromGhost1 = (int) (Math.pow(x1center - inkyCenterX, 2)) + (int) (Math.pow(y1center - inkyCenterY, 2));
 			closestGhost = "inky";
@@ -418,8 +421,11 @@ public class PacMan {
 		}
 
 		//calculate the current distance between player 2 and each ghost
-		int distanceFromGhost2 = (int) (Math.pow(x2center - blinkyCenterX, 2)) + (int) (Math.pow(y2center - blinkyCenterY, 2));
-		closestGhost = "blinky";
+		int distanceFromGhost2 = 999999;
+		if (blinky.isActive()){
+			distanceFromGhost2 = (int) (Math.pow(x2center - blinkyCenterX, 2)) + (int) (Math.pow(y2center - blinkyCenterY, 2));
+			closestGhost = "blinky";
+		}
 		if (((int) (Math.pow(x2center - inkyCenterX, 2)) + (int) (Math.pow(y2center - inkyCenterY, 2)) < distanceFromGhost2) && inky.isActive()){
 			distanceFromGhost2 = (int) (Math.pow(x2center - inkyCenterX, 2)) + (int) (Math.pow(y2center - inkyCenterY, 2));
 			closestGhost = "inky";
@@ -858,7 +864,22 @@ public class PacMan {
 		do {
 			column = (int) ((Math.random()) * 16 + 1);
 			row = (int) ((Math.random()) * 16 + 1);	
-		} while (environment[((row - 1) * 16) + (column - 1)].getFilledTile());
+		//make sure it doesn't spawn in a wall
+		} while (environment[((row - 1) * 16) + (column - 1)].getFilledTile() || 
+		//make sure it doesn't spawn in a 3x3 square around the player
+		(((player1.getPos()[0]+25)/50) + 1) == column || 
+		(((player1.getPos()[0]+25)/50) + 1) == column - 1 || 
+		(((player1.getPos()[0]+25)/50) + 1) == column + 1 || 
+		(((player1.getPos()[1]+25)/50) + 1) == row || 
+		(((player1.getPos()[1]+25)/50) + 1) == row - 1 || 
+		(((player1.getPos()[1]+25)/50) + 1) == row + 1 || 
+		//player 2`
+		(((player2.getPos()[0]+25)/50) + 1) == column || 
+		(((player2.getPos()[0]+25)/50) + 1) == column - 1 || 
+		(((player2.getPos()[0]+25)/50) + 1) == column + 1 || 
+		(((player2.getPos()[1]+25)/50) + 1) == row || 
+		(((player2.getPos()[1]+25)/50) + 1) == row - 1 || 
+		(((player2.getPos()[1]+25)/50) + 1) == row + 1);
 		if (!fruitActive){
 			fruit = new Fruit(column, row);
 		}
