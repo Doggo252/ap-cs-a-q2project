@@ -310,7 +310,7 @@ public class PacMan {
 		}
 	}
 
-		private void checkCollisionGhosts(){
+	private void checkCollisionGhosts(){
 		//find the center of ghosts
 		int blinkyCenterX = blinky.getX() + 25;
 		int blinkyCenterY = blinky.getY() + 25;
