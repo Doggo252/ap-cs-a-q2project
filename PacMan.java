@@ -455,7 +455,7 @@ public class PacMan {
 		}
 		
 		
-		if (player2.isAlive()){
+		if (player1.isAlive() && player2.isAlive()){
 			//apply correct collision logic based on player 2 size
 			if (distanceFromGhost2 < touchingDistance2 && ghostActive){
 				if (player2.isBig()){
