@@ -10,6 +10,9 @@
 
 </div>
 
+> [!NOTE]
+> This README was generated with AI (Claude). The game's code was written by us.
+
 <br>
 
 <table>
@@ -33,7 +36,9 @@ java Runner
 ```
 
 > [!NOTE]
-> Start the game from the project folder. The font and everything in `images/` are loaded with relative paths.
+> Start the game from the project folder. The font and everything in `images/` and `sounds/` are loaded with relative paths.
+>
+> The game needs an audio output device. Without one it prints a message and closes.
 
 ## 🎮 Controls
 
@@ -55,7 +60,7 @@ Both players start on opposite sides of the maze. Each round ends when someone g
 | <img src="images/pellet.png" width="24"> | **Pellets** fill the maze and refill when they run out. |
 | <img src="images/pelletBig.png" width="32"> | **Power pellets** make you big and a little faster. A big Pac-Man eats a small one on contact. Two big ones just bounce off each other. |
 | <img src="images/cherry.png" width="32"> | **Fruit** pops up every few seconds: cherry, strawberry, orange, apple and melon. |
-| <img src="images/ghostRed.png" width="32"> | **Ghosts** are coming soon. |
+| <img src="images/ghostRed.png" width="32"> | **Ghosts** chase whoever is closest, each in its own way. Touch one while small and you lose the round. While big, you can eat them. An eaten ghost comes back somewhere else after 3 seconds. |
 
 Every round gets harder: power-ups wear off sooner and fruit shows up more often.
 
@@ -63,10 +68,10 @@ Every round gets harder: power-ups wear off sooner and fruit shows up more often
 
 | Event | Points |
 |:--|:--:|
-| Survive until the end of the round | **+3** |
+| Your opponent gets caught by a ghost | **+3** |
 | Eat your opponent | **+4** <sub>(3 for surviving, 1 bonus)</sub> |
 | Eat a fruit | **+1** |
-| Eat a ghost <sub>(coming soon)</sub> | **+1** |
+| Eat a ghost | **+1** |
 
 **First to 25 points wins.** If both players finish on the same score, it is a tie.
 
@@ -82,10 +87,11 @@ q2project/
 ├── Environment.java   One maze tile (16x16 grid of 50 px tiles)
 ├── Pellet.java        Pellets and power pellets
 ├── Fruit.java         Bonus fruit
-├── Ghost.java         Ghost enemies (in progress)
+├── Ghost.java         Ghosts: chasing, getting eaten and respawning
 ├── Stopwatch.java     Timer for rounds, fruit and power-ups
 ├── PacManFont.ttf     Pixel font for all on-screen text
-└── images/            Maze, pellets, fruit, ghosts and the stats table
+├── images/            Maze, pellets, fruit, ghosts and the stats table
+└── sounds/            Sound effects and music (WAV)
 ```
 
 ## 🚧 Roadmap
@@ -94,7 +100,8 @@ q2project/
 - [x] Pellets, power pellets and fruit
 - [x] Player vs. player combat
 - [x] Rounds, scoring, stats screen and game over
-- [ ] Ghosts: movement, drawing and pathfinding
+- [x] Ghosts: movement, drawing and pathfinding
+- [x] Sound effects and music
 - [ ] In-game score display
 
 ## 👾 Credits
