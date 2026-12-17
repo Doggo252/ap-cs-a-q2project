@@ -169,6 +169,7 @@ public class Player{
         score += amount;
     }
 
+    //stop the looping sounds when a round ends
     public void stopSounds(){
         chompSound.stop();
         chompSound.setFramePosition(0);
