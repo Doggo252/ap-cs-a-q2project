@@ -1,6 +1,7 @@
 import java.awt.*;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 import java.io.*;
 
 public class Player{
@@ -55,6 +56,10 @@ public class Player{
         } catch (Exception exc) {
             exc.printStackTrace();
         }
+
+        //change volume of pellet sound
+        FloatControl pelletVolume = (FloatControl) pelletSound.getControl(FloatControl.Type.MASTER_GAIN);
+        pelletVolume.setValue(-5.0f);
     }
 
     public void update(){
