@@ -396,30 +396,31 @@ public class PacMan {
 		}
 		
 		//apply correct collision logic based on player 1 size
-		if (distanceFromGhost1 < touchingDistance1 && ghostActive){
-			if (player1.isBig()){
-				player1.addGhostEaten();
-				if (closestGhost.equalsIgnoreCase("blinky")){
-					blinky.ghostEaten();
-				}
-				else if (closestGhost.equalsIgnoreCase("inky")){
-					inky.ghostEaten();
-				}
-				else if (closestGhost.equalsIgnoreCase("pinky")){
-					pinky.ghostEaten();
+		if (player1.isAlive()){
+			if (distanceFromGhost1 < touchingDistance1 && ghostActive){
+				if (player1.isBig()){
+					player1.addGhostEaten();
+					if (closestGhost.equalsIgnoreCase("blinky")){
+						blinky.ghostEaten();
+					}
+					else if (closestGhost.equalsIgnoreCase("inky")){
+						inky.ghostEaten();
+					}
+					else if (closestGhost.equalsIgnoreCase("pinky")){
+						pinky.ghostEaten();
+					}
+					else{
+						clyde.ghostEaten();
+					}
 				}
 				else{
-					clyde.ghostEaten();
+					player1.die();
+					player2.otherPlayerDied();
+					player2.addScore(3);
+					player2.addWin();
 				}
 			}
-			else{
-				player1.die();
-				player2.otherPlayerDied();
-				player2.addScore(3);
-				player2.addWin();
-			}
 		}
-
 		//calculate the current distance between player 2 and each ghost
 		int distanceFromGhost2 = 999999;
 		if (blinky.isActive()){
@@ -454,7 +455,7 @@ public class PacMan {
 		}
 		
 		
-		if (player1.isAlive()){
+		if (player2.isAlive()){
 			//apply correct collision logic based on player 2 size
 			if (distanceFromGhost2 < touchingDistance2 && ghostActive){
 				if (player2.isBig()){
@@ -861,25 +862,15 @@ public class PacMan {
 	private void spawnFruit(){
 		int column;
 		int row;
+		int playerGridX1 = (player1.getPos()[0] + 25) / 50 + 1;
+		int playerGridY1 = (player1.getPos()[1] + 25) / 50 + 1;
+		int playerGridX2 = (player2.getPos()[0] + 25) / 50 + 1;
+		int playerGridY2 = (player2.getPos()[1] + 25) / 50 + 1;
 		do {
 			column = (int) ((Math.random()) * 16 + 1);
 			row = (int) ((Math.random()) * 16 + 1);	
-		//make sure it doesn't spawn in a wall
-		} while (environment[((row - 1) * 16) + (column - 1)].getFilledTile() || 
-		//make sure it doesn't spawn in a 3x3 square around the player
-		(((player1.getPos()[0]+25)/50) + 1) == column || 
-		(((player1.getPos()[0]+25)/50) + 1) == column - 1 || 
-		(((player1.getPos()[0]+25)/50) + 1) == column + 1 || 
-		(((player1.getPos()[1]+25)/50) + 1) == row || 
-		(((player1.getPos()[1]+25)/50) + 1) == row - 1 || 
-		(((player1.getPos()[1]+25)/50) + 1) == row + 1 || 
-		//player 2`
-		(((player2.getPos()[0]+25)/50) + 1) == column || 
-		(((player2.getPos()[0]+25)/50) + 1) == column - 1 || 
-		(((player2.getPos()[0]+25)/50) + 1) == column + 1 || 
-		(((player2.getPos()[1]+25)/50) + 1) == row || 
-		(((player2.getPos()[1]+25)/50) + 1) == row - 1 || 
-		(((player2.getPos()[1]+25)/50) + 1) == row + 1);
+		//make sure it doesn't spawn in a wall or within a tile of each player
+		} while (environment[((row - 1) * 16) + (column - 1)].getFilledTile() || (Math.abs(column - playerGridX1) <= 1 && Math.abs(row - playerGridY1) <= 1) || (Math.abs(column - playerGridX2) <= 1 && Math.abs(row - playerGridY2) <= 1));
 		if (!fruitActive){
 			fruit = new Fruit(column, row);
 		}
