@@ -960,11 +960,19 @@ public class PacMan {
 					for (int i = 0; i < 4; i++) {
 						String randomDirection = "";
 
-						if (random == 0) randomDirection = "up";
-						else if (random == 1) randomDirection = "down";
-						else if (random == 2) randomDirection = "left";
-						else if (random == 3) randomDirection = "right";
-
+						if (random == 0){
+							randomDirection = "up";
+						}
+						else if (random == 1){ 
+							randomDirection = "down";
+						}
+						else if (random == 2){
+							randomDirection = "left";
+						}
+						else if (random == 3){
+							randomDirection = "right";
+						}
+						
 						if (!randomDirection.equals(opposite) && allowGhostMovement(ghost, randomDirection)){
 							ghost.setDirection(randomDirection);
 							foundDirection = true;
